@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang Program & Tata Kelola — Vokasi Indonesia</title>
+  <meta name="description" content="Penjelasan konseptual mengenai latar belakang, 4 pilar manfaat, tata kelola keterbukaan informasi, dan peta jalan transformasi digital vokasi Indonesia.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#070F1E',
+              900: '#0A192F',
+              800: '#162B4D',
+              700: '#1E3A5F',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & Lucide Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Core & Component Styles -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+  <!-- ================= TOP INSTITUTIONAL BAR ================= -->
+  <div class="bg-navy-950 text-slate-300 text-xs py-2 px-4 border-b border-navy-800/80">
+    <div class="site-container flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/30">
+          <i data-lucide="shield-check" class="w-3 h-3"></i>
+          Platform Resmi Vokasi Indonesia
+        </span>
+        <span class="hidden md:inline text-slate-400">Kerangka Pengawasan Keterbukaan Informasi & Standar Pelayanan Publik Vokasi</span>
+      </div>
+      <div class="flex items-center gap-4 text-[11px]">
+        <a href="#tata-kelola" class="hover:text-white transition underline underline-offset-2">Lompat ke Tata Kelola</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= STICKY NAVBAR ================= -->
+  <header id="main-navbar" class="glass-header sticky top-0 z-50 transition-all duration-300">
+    <div class="site-container">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Logo -->
+        <a href="../index.html" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-xl bg-navy-900 text-white flex items-center justify-center font-extrabold shadow-md group-hover:bg-blue-600 transition duration-300">
+            <i data-lucide="award" class="w-6 h-6 text-amber-400"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-heading font-black tracking-tight text-lg text-slate-900 group-hover:text-blue-600 transition">VOKASI</span>
+              <span class="font-heading font-light tracking-wider text-lg text-blue-600">INDONESIA</span>
+            </div>
+            <p class="text-[10px] text-slate-500 tracking-wider uppercase font-semibold">Ekosistem Digital SMK Nasional</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-slate-600">
+          <a href="../index.html" class="nav-link-item hover:text-blue-600 transition py-1">Beranda</a>
+          <a href="directory.html" class="nav-link-item hover:text-blue-600 transition py-1">Direktori Sekolah</a>
+          <a href="projects.html" class="nav-link-item hover:text-blue-600 transition py-1">Karya Siswa</a>
+          <a href="jobs.html" class="nav-link-item hover:text-blue-600 transition py-1 inline-flex items-center gap-1 text-blue-700 font-semibold">
+            <i data-lucide="briefcase" class="w-3.5 h-3.5 text-blue-600"></i> Lowongan Kerja
+          </a>
+          <a href="projects.html?mode=educommerce" class="nav-link-item hover:text-emerald-700 transition py-1 inline-flex items-center gap-1.5 text-emerald-700 font-semibold bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200/80">
+            <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-emerald-600"></i> EduCommerce TEFA
+          </a>
+          <a href="achievements.html" class="nav-link-item hover:text-blue-600 transition py-1">Prestasi</a>
+          <a href="about.html" class="nav-link-item hover:text-blue-600 transition py-1 text-blue-600 font-semibold">Tentang</a>
+        </nav>
+
+        <!-- Right Action Buttons -->
+        <div class="flex items-center gap-3">
+          <div id="nav-user-slot" class="flex items-center">
+            <a href="login.html" class="btn-primary text-xs py-2 px-3.5 sm:text-sm">
+              <i data-lucide="log-in" class="w-4 h-4"></i>
+              <span>Login Sekolah</span>
+            </a>
+          </div>
+
+          <button id="mobile-menu-btn" class="lg:hidden p-2 text-slate-700 hover:text-blue-600 rounded-lg hover:bg-slate-100 transition" aria-label="Buka Menu Navigasi">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MOBILE DRAWER ================= -->
+  <div id="mobile-drawer" class="mobile-drawer">
+    <div class="mobile-drawer-content">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+        <span class="font-heading font-black text-slate-900">Vokasi Indonesia</span>
+        <button id="close-drawer-btn" class="p-1 text-slate-400 hover:text-slate-800" aria-label="Tutup Menu">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+      <div class="py-6 flex flex-col gap-2">
+        <a href="../index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          <i data-lucide="home" class="w-4 h-4"></i> Beranda
+        </a>
+        <a href="directory.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          <i data-lucide="school" class="w-4 h-4"></i> Direktori Sekolah
+        </a>
+        <a href="projects.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          <i data-lucide="lightbulb" class="w-4 h-4"></i> Karya Siswa
+        </a>
+        <a href="jobs.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-blue-700 bg-blue-50 border border-blue-200/60">
+          <i data-lucide="briefcase" class="w-4 h-4 text-blue-600"></i> Lowongan Kerja (BKK Alumni)
+        </a>
+        <a href="projects.html?mode=educommerce" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/60">
+          <i data-lucide="shopping-bag" class="w-4 h-4 text-emerald-600"></i> EduCommerce TEFA (Toko Siswa)
+        </a>
+        <a href="achievements.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          <i data-lucide="award" class="w-4 h-4"></i> Prestasi
+        </a>
+        <a href="about.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-blue-600 bg-blue-50">
+          <i data-lucide="file-text" class="w-4 h-4"></i> Tentang Program
+        </a>
+      </div>
+      <div class="mt-auto pt-6 border-t border-slate-200">
+        <a href="login.html" class="w-full btn-primary text-center justify-center text-sm">
+          Masuk ke Dashboard
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main class="flex-1 py-12 lg:py-16">
+    <div class="site-container max-w-4xl space-y-12">
+      
+      <!-- Page Title & Strategic Statement -->
+      <div>
+        <div class="institutional-badge mb-3">Dokumen Advokasi & Konseptual</div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+          Tentang Inisiatif Ekosistem Digital Vokasi Nasional
+        </h1>
+        
+        <blockquote class="p-6 rounded-2xl bg-blue-50/80 border-l-4 border-blue-600 text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+          "Platform ini dirancang untuk memperluas akses informasi mengenai sekolah menengah kejuruan di Indonesia, memperkenalkan potensi pendidikan vokasi, serta menyediakan ruang digital untuk menampilkan karya, inovasi, dan prestasi siswa."
+        </blockquote>
+      </div>
+
+      <!-- Legal & Institutional Disclaimer Alert -->
+      <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed flex items-start gap-3">
+        <i data-lucide="info" class="w-5 h-5 text-amber-700 shrink-0 mt-0.5"></i>
+        <div>
+          <strong class="font-bold block mb-1">Catatan Kepatuhan & Status Dokumen:</strong>
+          Platform ini merupakan purwarupa (prototype) gagasan inisiatif yang dirancang untuk bahan kajian, presentasi, dan pertimbangan rekomendasi pengawasan tata kelola pelayanan publik kepada Ombudsman Republik Indonesia. Dokumen dan website ini bukan kebijakan resmi pemerintah, tidak membebankan kewajiban hukum pada sekolah, dan data simulasi yang tersaji ditujukan semata-mata untuk pembuktian konsep arsitektur sistem.
+        </div>
+      </div>
+
+      <!-- Section 1: Latar Belakang -->
+      <section class="space-y-4">
+        <div class="flex items-center gap-2 text-xs font-bold text-blue-600 uppercase tracking-wider font-heading">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          1. Latar Belakang Masalah
+        </div>
+        <h2 class="text-2xl font-bold text-slate-900">Urgensi Keterbukaan Informasi & Pemerataan Eksposur Vokasi</h2>
+        
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Pendidikan menengah kejuruan di Indonesia mencakup lebih dari 14.000 institusi dengan jutaan siswa aktif yang setiap tahunnya menghasilkan karya nyata di bidang rekayasa teknologi, agribisnis, otomotif, kecerdasan buatan, hingga industri kreatif. Namun, fakta di lapangan menunjukkan terjadinya <strong>asimetri informasi publik</strong> yang signifikan:
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+            <h4 class="text-xs font-bold text-slate-900 mb-1">Kesenjangan Visibilitas</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">Sekolah di luar kota besar jarang mendapatkan sorotan media atau kemitraan industri nasional meskipun memiliki inovasi unggulan.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+            <h4 class="text-xs font-bold text-slate-900 mb-1">Ketiadaan Portofolio Terpusat</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">Karya siswa sering kali hanya berakhir sebagai pajangan tugas akhir di laboratorium sekolah tanpa dokumentasi publik yang memadai.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm">
+            <h4 class="text-xs font-bold text-slate-900 mb-1">Hambatan Link & Match</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">Dunia Usaha dan Industri (DUDI) kesulitan memetakan kompetensi riil lulusan karena keterbatasan akses terhadap bukti karya nyata.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Tujuan Strategis -->
+      <section class="space-y-4">
+        <div class="flex items-center gap-2 text-xs font-bold text-emerald-600 uppercase tracking-wider font-heading">
+          <i data-lucide="target" class="w-4 h-4"></i>
+          2. Tujuan Program
+        </div>
+        <h2 class="text-2xl font-bold text-slate-900">Tujuan Pembangunan Ekosistem Digital</h2>
+        
+        <ul class="space-y-3 text-sm text-slate-700">
+          <li class="flex items-start gap-3">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+            <span><strong>Mewujudkan Transparansi Publik:</strong> Menyediakan kanal resmi bagi masyarakat untuk melihat profil sekolah, kurikulum, fasilitas praktik, dan akreditasi secara transparan.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+            <span><strong>Menjamin Kesetaraan Panggung Eksposur:</strong> Memberikan hak yang sama bagi setiap SMK di 38 provinsi untuk memperkenalkan keunggulan lokal mereka tanpa bias kedekatan geografis.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+            <span><strong>Memvalidasi Bukti Kompetensi Siswa:</strong> Menampilkan hasil belajar berbasis karya riil (project-based learning) dengan tingkat kesiapan teknologi (TRL) yang terukur.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+            <span><strong>Menghormati Otonomi Digital Sekolah:</strong> Memfasilitasi kedaulatan domain resmi sekolah independen yang terhubung ke jejaring etalase nasional.</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Section 3: 4 Pilar Penerima Manfaat -->
+      <section class="space-y-4">
+        <div class="flex items-center gap-2 text-xs font-bold text-amber-600 uppercase tracking-wider font-heading">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          3. Empat Pilar Manfaat
+        </div>
+        <h2 class="text-2xl font-bold text-slate-900">Manfaat Menyeluruh bagi Pemangku Kepentingan</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
+          
+          <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
+              <i data-lucide="school" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">Bagi Lembaga Sekolah</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Meningkatkan reputasi dan akuntabilitas institusi di mata masyarakat, mempermudah pelaporan publik, dan menarik minat calon peserta didik berkualitas dari berbagai daerah.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3">
+              <i data-lucide="award" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">Bagi Siswa Vokasi</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Memiliki rekam jejak portofolio digital terverifikasi yang sah untuk melamar pekerjaan atau beasiswa, serta pengakuan hak cipta atas karya intelektual yang dibuat.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3">
+              <i data-lucide="briefcase" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">Bagi Industri & Investor</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Mempercepat proses rekrutmen talenta siap kerja, memangkas biaya pelatihan awal (onboarding), dan membuka peluang lisensi prototipe untuk diproduksi massal.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center mb-3">
+              <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">Bagi Masyarakat & Orang Tua</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Mendapatkan referensi objektif dalam memilih jalur kejuruan yang tepat bagi anak berdasarkan sarana bengkel nyata dan portofolio prestasi sekolah.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Section 4: Tata Kelola & Pengawasan Ombudsman -->
+      <section id="tata-kelola" class="space-y-4 pt-4 border-t border-slate-200">
+        <div class="flex items-center gap-2 text-xs font-bold text-rose-600 uppercase tracking-wider font-heading">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+          4. Tata Kelola, Keamanan & Pengawasan Ombudsman
+        </div>
+        <h2 class="text-2xl font-bold text-slate-900">Penjaminan Mutu & Kepatuhan Prosedur Pelayanan Publik</h2>
+
+        <div class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <p>
+            Dalam perspektif pengawasan pelayanan publik (UU No. 37 Tahun 2008 tentang Ombudsman RI), tata kelola ekosistem ini berpijak pada prinsip <strong>kepatutan, kehati-hatian, dan anti-maladministrasi</strong>:
+          </p>
+
+          <div class="space-y-3 pt-2">
+            <div class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">A</span>
+              <div>
+                <strong class="text-slate-900 block">Verifikasi Akun Institusi:</strong>
+                Pendaftaran akun Owner Sekolah wajib melalui validasi Nomor Pokok Sekolah Nasional (NPSN) dan surat keputusan penugasan kepala sekolah untuk mencegah pendaftaran fiktif.
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">B</span>
+              <div>
+                <strong class="text-slate-900 block">Moderasi Publikasi Konten:</strong>
+                Setiap karya siswa yang diajukan ke etalase nasional wajib melalui kurasi penanggung jawab sekolah dan tinjauan administrator nasional guna menjaga kepatutan norma serta etika publikasi.
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">C</span>
+              <div>
+                <strong class="text-slate-900 block">Perlindungan Data Pribadi (UU PDP):</strong>
+                Data siswa yang ditampilkan hanya mencakup nama dan tingkat kelas. Nomor identitas kependudukan, nomor telepon pribadi, dan alamat rumah dilindungi secara ketat.
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">D</span>
+              <div>
+                <strong class="text-slate-900 block">Jejak Audit Transparan (Audit Log):</strong>
+                Seluruh aktivitas perubahan data, persetujuan verifikasi, dan penolakan karya dicatat dalam log sistem yang tidak dapat diubah (immutable trail).
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Roadmap Implementasi -->
+      <section class="space-y-4 pt-4 border-t border-slate-200">
+        <div class="flex items-center gap-2 text-xs font-bold text-purple-600 uppercase tracking-wider font-heading">
+          <i data-lucide="milestone" class="w-4 h-4"></i>
+          5. Peta Jalan Implementasi (Roadmap)
+        </div>
+        <h2 class="text-2xl font-bold text-slate-900">Tiga Tahapan Realisasi Program</h2>
+
+        <div class="space-y-4 pt-2">
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-base shrink-0">
+              F1
+            </div>
+            <div>
+              <span class="text-xs font-bold text-blue-600 uppercase tracking-wider">Tahap 1 — Piloting & Verifikasi Terbatas</span>
+              <h4 class="text-base font-bold text-slate-900 mb-1">Piloting 100 SMK Pusat Keunggulan</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Uji coba alur pendaftaran, kurasi 500 karya inovasi percontohan, penyempurnaan modul pengaduan masyarakat, serta penyusunan pedoman standar operasional bersama instansi pengawas.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-base shrink-0">
+              F2
+            </div>
+            <div>
+              <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">Tahap 2 — Integrasi & Skala Nasional</span>
+              <h4 class="text-base font-bold text-slate-900 mb-1">Penyelarasan Data 14.000+ SMK di 38 Provinsi</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Sosialisasi masif ke seluruh dinas pendidikan provinsi, aktivasi akun mandiri sekolah, integrasi repositori karya terbuka, dan pelatihan literasi kurasi digital bagi guru kejuruan.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-extrabold text-base shrink-0">
+              F3
+            </div>
+            <div>
+              <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider">Tahap 3 — Ekosistem Kemitraan & Hilirisasi</span>
+              <h4 class="text-base font-bold text-slate-900 mb-1">Bursa Inovasi Vokasi & Kemitraan Industri Global</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Integrasi kanal investasi DUDI, fasilitasi uji sertifikasi BNSP, inkubasi technopreneurship siswa, dan fasilitasi pendaftaran paten/HAKI secara gratis melalui program pendampingan pemerintah.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SECTION EDUCOMMERCE: PROPOSAL KEMITRAAN STRATEGIS ================= -->
+      <section id="educommerce-proposal" class="space-y-6 pt-6 border-t border-slate-200">
+        <div class="p-8 rounded-3xl bg-gradient-to-br from-emerald-950 via-slate-900 to-navy-950 text-white shadow-xl space-y-6">
+          
+          <div class="space-y-3">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 uppercase tracking-wider">
+                EduCommerce • Proposal Kemitraan Strategis
+              </span>
+              <span class="text-xs text-amber-300 font-semibold">• Teaching Factory (TEFA) & PjBL</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-black font-heading tracking-tight text-white">
+              Membangun Ekosistem E-Commerce Mandiri di SMK
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
+              Mewadahi karya dan produk siswa dalam satu aplikasi terintegrasi untuk mendukung program Teaching Factory (TEFA) dan Project-Based Learning (PjBL) guna melahirkan wirausahawan muda yang mandiri sejak bangku sekolah.
+            </p>
+          </div>
+
+          <!-- 1. Latar Belakang: 3 Tantangan Pendidikan Vokasi Saat Ini -->
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-4">
+            <h3 class="text-sm font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-2">
+              <i data-lucide="alert-circle" class="w-4 h-4"></i>
+              1. Latar Belakang: Tantangan Pendidikan Vokasi Saat Ini
+            </h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Sekolah Menengah Kejuruan (SMK), khususnya jurusan Tata Boga, Tata Busana, Kriya, dan Rekayasa, rutin menghasilkan produk berkualitas tinggi. Kurikulum modern juga mewajibkan penguasaan Kewirausahaan dan Digital Marketing. Namun, pelaksanaannya masih menghadapi tiga kendala utama:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+              <div class="p-4 rounded-xl bg-slate-900/60 border border-white/10 space-y-1.5">
+                <span class="text-xs font-bold text-rose-400 block">• Kesenjangan Teori & Praktik</span>
+                <p class="text-[11px] text-slate-300 leading-relaxed">
+                  Siswa mempelajari teori pemasaran digital, namun minim wadah nyata untuk mempraktikkannya secara langsung dengan konsumen asli.
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-900/60 border border-white/10 space-y-1.5">
+                <span class="text-xs font-bold text-amber-400 block">• Karya Tidak Terwadahi</span>
+                <p class="text-[11px] text-slate-300 leading-relaxed">
+                  Karya dan produk luar biasa dari siswa belum memiliki satu etalase profesional yang mudah diakses oleh publik atau masyarakat luas.
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-900/60 border border-white/10 space-y-1.5">
+                <span class="text-xs font-bold text-blue-400 block">• Kebutuhan Inovasi Institusi</span>
+                <p class="text-[11px] text-slate-300 leading-relaxed">
+                  Sekolah membutuhkan terobosan inovatif untuk meningkatkan daya saing, nilai jual (selling point), dan bersiap menjadi SMK Pusat Keunggulan (PK).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Solusi: Tiga Pilar Ekosistem Digital Sekolah -->
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-4">
+            <h3 class="text-sm font-bold text-amber-400 uppercase tracking-wider flex items-center gap-2">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+              2. Solusi: Tiga Pilar Ekosistem Digital Sekolah
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-4 rounded-xl bg-slate-900/60 border border-emerald-500/30 space-y-1.5">
+                <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-xs mb-2">1</div>
+                <h4 class="font-bold text-white text-xs">Etalase Digital</h4>
+                <p class="text-[11px] text-slate-300 leading-relaxed">
+                  Memamerkan dan menjual produk hasil karya siswa dari berbagai jurusan (Makanan/Boga, Pakaian/Busana, Kerajinan/Kriya, IoT).
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-900/60 border border-blue-500/30 space-y-1.5">
+                <div class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold text-xs mb-2">2</div>
+                <h4 class="font-bold text-white text-xs">Laboratorium Praktik</h4>
+                <p class="text-[11px] text-slate-300 leading-relaxed">
+                  Wadah bagi siswa mempraktikkan langsung ilmu Digital Marketing, manajemen stok, dan Customer Service nyata.
+                </p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-900/60 border border-purple-500/30 space-y-1.5">
+                <div class="w-8 h-8 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold text-xs mb-2">3</div>
+                <h4 class="font-bold text-white text-xs">Pusat Inkubasi Bisnis</h4>
+                <p class="text-[11px] text-slate-300 leading-relaxed">
+                  Menjadikan sekolah tidak hanya sebagai tempat belajar, tetapi juga pusat ekonomi kreatif mandiri berbasis TEFA.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Enam Fitur Utama Aplikasi (Tabel Proposal) -->
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-4">
+            <h3 class="text-sm font-bold text-blue-400 uppercase tracking-wider flex items-center gap-2">
+              <i data-lucide="check-square" class="w-4 h-4"></i>
+              3. Enam Fitur Utama Aplikasi EduCommerce
+            </h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs text-slate-300 border-collapse">
+                <thead>
+                  <tr class="border-b border-white/10 bg-white/5 text-white font-bold">
+                    <th class="p-3 w-1/3">Nama Fitur</th>
+                    <th class="p-3">Deskripsi & Fungsi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-white/5">
+                  <tr>
+                    <td class="p-3 font-bold text-white">Manajemen Multi-Toko</td>
+                    <td class="p-3">Pemisahan etalase berdasarkan kategori jurusan (Toko Boga, Toko Busana, Toko Kriya, Toko Rekayasa) dalam satu platform terpadu.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-bold text-white">Sistem Inventaris & Stok</td>
+                    <td class="p-3">Siswa belajar memasukkan data produk, foto katalog, deskripsi menarik, dan melacak ketersediaan barang secara real-time.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-bold text-white">Integrasi Pembayaran</td>
+                    <td class="p-3">Memudahkan pembeli (guru, orang tua, masyarakat) bertransaksi aman melalui transfer bank, QRIS, atau e-wallet (OVO, Dana, GoPay).</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-bold text-white">Dashboard Laporan Guru</td>
+                    <td class="p-3">Guru dapat memantau performa penjualan tiap siswa sebagai acuan penilaian praktik kewirausahaan yang objektif berbasis data.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-bold text-white">Keamanan Data Terjamin</td>
+                    <td class="p-3">Data siswa, privasi pelanggan, dan rekapan transaksi sekolah tersimpan aman pada cloud server yang terenkripsi.</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3 font-bold text-white">Manajemen Pengiriman</td>
+                    <td class="p-3">Opsi pengambilan di sekolah (Pick-up di Bengkel TEFA) atau integrasi dengan kurir lokal untuk melatih manajemen logistik siswa.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 4. Manfaat Strategis Kemitraan -->
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-4">
+            <h3 class="text-sm font-bold text-purple-400 uppercase tracking-wider flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              4. Manfaat Strategis Kemitraan
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs text-slate-300">
+              <div class="p-4 rounded-xl bg-slate-900/60 border border-white/10 space-y-2">
+                <strong class="text-white text-sm block font-bold text-blue-400">A. Nilai Lebih untuk Sekolah:</strong>
+                <ul class="space-y-1.5 list-disc list-inside">
+                  <li><strong>Branding Institusi Modern:</strong> Meningkatkan citra SMK melek teknologi dan siap menjadi SMK PK.</li>
+                  <li><strong>Transparansi Penilaian (TEFA):</strong> Menilai praktik berdasarkan metrik nyata: trafik kunjungan dan konversi penjualan.</li>
+                  <li><strong>Potensi Pendapatan Baru:</strong> Menciptakan perputaran ekonomi mikro kas/bagi hasil karya siswa.</li>
+                </ul>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-900/60 border border-white/10 space-y-2">
+                <strong class="text-white text-sm block font-bold text-emerald-400">B. Manfaat Nyata untuk Siswa:</strong>
+                <ul class="space-y-1.5 list-disc list-inside">
+                  <li><strong>Real-world Experience:</strong> Langsung merasakan dinamika menjadi praktisi bisnis digital sungguhan.</li>
+                  <li><strong>Membangun Portofolio Emas:</strong> Tautan toko daring dan riwayat transaksi menjadi bukti konkret melamar kerja.</li>
+                  <li><strong>Kemandirian Finansial:</strong> Membuka peluang siswa mendapatkan penghasilan dari karya sejak di bangku sekolah.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Skema Implementasi & 3 Opsi Model Kerjasama -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Skema 4 Tahap -->
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-3 text-xs text-slate-300">
+              <h4 class="font-bold text-amber-400 text-sm uppercase">5. Skema Implementasi 4 Tahap</h4>
+              <div class="space-y-2 pt-1">
+                <div class="p-2.5 rounded-lg bg-slate-900/60 border border-white/5">
+                  <strong class="text-white">Tahap 1 — Setup & Kustomisasi:</strong> Penyesuaian nama aplikasi, logo, dan jurusan.
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-900/60 border border-white/5">
+                  <strong class="text-white">Tahap 2 — Pelatihan (Training):</strong> Khusus guru kewirausahaan, tim IT, dan perwakilan siswa.
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-900/60 border border-white/5">
+                  <strong class="text-white">Tahap 3 — Peluncuran (Go-Live):</strong> Sosialisasi ke ekosistem sekolah & rilis transaksi.
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-900/60 border border-white/5">
+                  <strong class="text-white">Tahap 4 — Maintenance:</strong> Dukungan teknis, pemeliharaan berkala, dan konsultasi lanjutan.
+                </div>
+              </div>
+            </div>
+
+            <!-- 3 Opsi Model Kerjasama -->
+            <div class="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-3 text-xs text-slate-300">
+              <h4 class="font-bold text-emerald-400 text-sm uppercase">6. Opsi Model Kerjasama Fleksibel</h4>
+              <div class="space-y-2 pt-1">
+                <div class="p-2.5 rounded-lg bg-slate-900/60 border border-white/5">
+                  <strong class="text-white block">1. Sistem Berlangganan:</strong>
+                  Biaya bulanan/tahunan terjangkau sudah termasuk server dan pemeliharaan tanpa biaya awal besar.
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-900/60 border border-white/5">
+                  <strong class="text-white block">2. Sistem Bagi Hasil (Revenue Share):</strong>
+                  Aplikasi gratis di awal. Sistem mengambil persentase sangat kecil dari setiap transaksi berhasil.
+                </div>
+                <div class="p-2.5 rounded-lg bg-slate-900/60 border border-white/5">
+                  <strong class="text-white block">3. Lisensi Penuh (Beli Putus):</strong>
+                  Sekolah memiliki aplikasi sepenuhnya (one-time payment) ditambah perpanjangan tahunan server.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. Penutup & Tombol Jadwal Sesi Demo -->
+          <div class="p-6 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-700 text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="space-y-1">
+              <h4 class="text-base font-bold font-heading">Mari Ciptakan Pengusaha Muda dari Bangku SMK!</h4>
+              <p class="text-xs text-emerald-100">
+                Jadwalkan sesi demo gratis, serta sesuaikan fitur aplikasi EduCommerce dengan kebutuhan spesifik di SMK Anda.
+              </p>
+            </div>
+            <button onclick="window.openPartnershipInquiryModal()" class="btn-primary py-2.5 px-5 bg-white text-emerald-900 hover:bg-emerald-50 font-bold text-xs shrink-0 shadow-md">
+              <i data-lucide="calendar" class="w-4 h-4 text-emerald-700"></i>
+              <span>Jadwalkan Sesi Demo Gratis</span>
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Section 6: Action CTA -->
+      <div class="p-8 rounded-3xl bg-navy-950 text-white text-center space-y-4">
+        <h3 class="text-xl sm:text-2xl font-bold">Siap Menjelajahi Ekosistem Vokasi Indonesia?</h3>
+        <p class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto">
+          Jelajahi direktori sekolah kejuruan di seluruh nusantara atau masuk ke dashboard simulasi pengelolaan sekolah.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a href="directory.html" class="btn-primary">
+            <i data-lucide="search" class="w-4 h-4"></i>
+            <span>Jelajahi Direktori Sekolah</span>
+          </a>
+          <a href="login.html" class="btn-secondary text-xs py-2.5 px-4 bg-white/10 text-white border-white/20 hover:bg-white/20">
+            Masuk ke Dashboard
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ================= INSTITUTIONAL FOOTER ================= -->
+  <footer class="bg-slate-900 text-slate-400 text-xs py-10 border-t border-slate-800">
+    <div class="site-container flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>© 2026 Vokasi Indonesia — Ekosistem Digital SMK Nasional.</p>
+      <div class="flex items-center gap-4 text-slate-400">
+        <a href="../index.html" class="hover:text-white transition">Beranda</a>
+        <a href="directory.html" class="hover:text-white transition">Direktori Sekolah</a>
+        <a href="projects.html" class="hover:text-white transition">Karya Siswa</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/storage.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/navigation.js"></script>
+</body>
+</html>

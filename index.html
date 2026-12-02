@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vokasi Indonesia — Ekosistem Digital SMK Nasional</title>
+  <meta name="description" content="Platform digital nasional untuk memperkenalkan sekolah, menampilkan karya inovatif siswa, dan memperluas visibilitas pendidikan vokasi Indonesia.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#070F1E',
+              900: '#0A192F',
+              800: '#162B4D',
+              700: '#1E3A5F',
+            },
+            accent: {
+              blue: '#2563EB',
+              gold: '#D97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & Lucide Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Core & Component Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+  <!-- ================= TOP INSTITUTIONAL BAR ================= -->
+  <div class="bg-navy-950 text-slate-300 text-xs py-2 px-4 border-b border-navy-800/80">
+    <div class="site-container flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/30">
+          <i data-lucide="shield-check" class="w-3 h-3"></i>
+          Platform Resmi Vokasi Indonesia
+        </span>
+        <span class="hidden md:inline text-slate-400">Ekosistem Digital Pendidikan & Pelatihan Kejuruan Nasional</span>
+      </div>
+      <div class="flex items-center gap-4 text-[11px]">
+        <a href="pages/about.html" class="hover:text-white transition underline underline-offset-2">Pelajari Dokumen Tata Kelola</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= STICKY NAVBAR ================= -->
+  <header id="main-navbar" class="glass-header sticky top-0 z-50 transition-all duration-300">
+    <div class="site-container">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Logo -->
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-xl bg-navy-900 text-white flex items-center justify-center font-extrabold shadow-md group-hover:bg-blue-600 transition duration-300">
+            <i data-lucide="award" class="w-6 h-6 text-amber-400"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-heading font-black tracking-tight text-lg text-slate-900 group-hover:text-blue-600 transition">VOKASI</span>
+              <span class="font-heading font-light tracking-wider text-lg text-blue-600">INDONESIA</span>
+            </div>
+            <p class="text-[10px] text-slate-500 tracking-wider uppercase font-semibold">Ekosistem Digital SMK Nasional</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-slate-600">
+          <a href="index.html" class="nav-link-item hover:text-blue-600 transition py-1">Beranda</a>
+          <a href="pages/directory.html" class="nav-link-item hover:text-blue-600 transition py-1">Direktori Sekolah</a>
+          <a href="pages/projects.html" class="nav-link-item hover:text-blue-600 transition py-1">Karya Siswa</a>
+          <a href="pages/jobs.html" class="nav-link-item hover:text-blue-600 transition py-1 inline-flex items-center gap-1 text-blue-700 font-semibold">
+            <i data-lucide="briefcase" class="w-3.5 h-3.5 text-blue-600"></i> Lowongan Kerja
+          </a>
+          <a href="pages/projects.html?mode=educommerce" class="nav-link-item hover:text-emerald-700 transition py-1 inline-flex items-center gap-1.5 text-emerald-700 font-semibold bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200/80">
+            <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-emerald-600"></i> EduCommerce TEFA
+          </a>
+          <a href="pages/achievements.html" class="nav-link-item hover:text-blue-600 transition py-1">Prestasi</a>
+          <a href="pages/about.html" class="nav-link-item hover:text-blue-600 transition py-1">Tentang</a>
+        </nav>
+
+        <!-- Right Action Buttons -->
+        <div class="flex items-center gap-3">
+          <!-- User Session / Login Button -->
+          <div id="nav-user-slot" class="flex items-center">
+            <!-- Dynamic auth content hydrated by app.js -->
+            <a href="pages/login.html" class="btn-primary text-xs py-2 px-3.5 sm:text-sm">
+              <i data-lucide="log-in" class="w-4 h-4"></i>
+              <span>Login Sekolah</span>
+            </a>
+          </div>
+
+          <!-- Mobile Hamburger Toggle -->
+          <button id="mobile-menu-btn" class="lg:hidden p-2 text-slate-700 hover:text-blue-600 rounded-lg hover:bg-slate-100 transition" aria-label="Buka Menu Navigasi">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MOBILE NAVIGATION DRAWER ================= -->
+  <div id="mobile-drawer" class="mobile-drawer">
+    <div class="mobile-drawer-content">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-navy-900 text-amber-400 flex items-center justify-center font-bold">
+            <i data-lucide="award" class="w-4 h-4"></i>
+          </div>
+          <span class="font-heading font-black text-slate-900">Vokasi Indonesia</span>
+        </div>
+        <button id="close-drawer-btn" class="p-1 text-slate-400 hover:text-slate-800" aria-label="Tutup Menu">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <div class="py-6 flex flex-col gap-2">
+        <a href="index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-blue-600 bg-blue-50">
+          <i data-lucide="home" class="w-4 h-4"></i> Beranda
+        </a>
+        <a href="pages/directory.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          <i data-lucide="school" class="w-4 h-4"></i> Direktori Sekolah
+        </a>
+        <a href="pages/projects.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          <i data-lucide="lightbulb" class="w-4 h-4"></i> Karya Siswa
+        </a>
+        <a href="pages/jobs.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-blue-700 bg-blue-50 border border-blue-200/60">
+          <i data-lucide="briefcase" class="w-4 h-4 text-blue-600"></i> Lowongan Kerja (Alumni SMK Mitra)
+        </a>
+        <a href="pages/projects.html?mode=educommerce" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/60">
+          <i data-lucide="shopping-bag" class="w-4 h-4 text-emerald-600"></i> EduCommerce TEFA (Toko Siswa)
+        </a>
+        <a href="pages/achievements.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          <i data-lucide="award" class="w-4 h-4"></i> Prestasi & Rekor
+        </a>
+        <a href="pages/about.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          <i data-lucide="file-text" class="w-4 h-4"></i> Tentang Program & Tata Kelola
+        </a>
+      </div>
+
+      <div class="mt-auto pt-6 border-t border-slate-200">
+        <a href="pages/login.html" class="w-full btn-primary text-center justify-center text-sm">
+          Masuk ke Dashboard
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main class="flex-1">
+
+    <!-- ================= SECTION 1: HERO SECTION ================= -->
+    <section class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 hero-mesh border-b border-slate-200/80 overflow-hidden">
+      <div class="site-container relative z-10">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          
+          <!-- Hero Text -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+              Transformasi Digital Pendidikan Vokasi Terbuka
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+              Menampilkan Potensi <br class="hidden sm:inline">
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-600">SMK Indonesia</span> kepada Dunia.
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+              Platform digital nasional untuk memperkenalkan sekolah, menampilkan karya nyata dan inovasi siswa, memperkuat sinergi industri, serta menjamin keterbukaan informasi publik pendidikan kejuruan secara adil dan merata.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-wrap items-center gap-3.5 pt-2">
+              <a href="pages/directory.html" class="btn-primary">
+                <i data-lucide="search" class="w-4 h-4"></i>
+                <span>Jelajahi Direktori Sekolah</span>
+              </a>
+
+              <a href="pages/jobs.html" class="btn-accent">
+                <i data-lucide="briefcase" class="w-4 h-4"></i>
+                <span>Lowongan Lulusan SMK Mitra</span>
+              </a>
+
+              <a href="pages/projects.html" class="btn-secondary">
+                <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
+                <span>Lihat Karya Siswa</span>
+              </a>
+            </div>
+
+            <!-- Trust Bar / Key Partners Indicator -->
+            <div class="pt-6 border-t border-slate-200/80 flex flex-wrap items-center gap-6 text-xs text-slate-500">
+              <div class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+                <span>Standar Verifikasi Institusi Resmi</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+                <span>Hak Cipta & Repositori Karya Siswa</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+                <span>Kedaulatan Website Sekolah Mandiri</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Hero Visual Collage -->
+          <div class="lg:col-span-5 relative">
+            <div class="relative mx-auto max-w-md lg:max-w-none">
+              
+              <!-- Decorative backdrop blur -->
+              <div class="absolute -inset-4 bg-gradient-to-tr from-blue-600/20 to-amber-500/20 rounded-3xl blur-2xl -z-10"></div>
+
+              <!-- Main Collage Grid -->
+              <div class="grid grid-cols-2 gap-3.5">
+                
+                <div class="space-y-3.5">
+                  <div class="rounded-2xl overflow-hidden shadow-lg border border-white/60 bg-slate-900 group relative">
+                    <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=600&auto=format&fit=crop&q=80" alt="Praktik Laboratorium Robotika Siswa" class="w-full h-44 object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-2.5 left-2.5 text-white">
+                      <span class="text-[10px] font-semibold bg-blue-600/90 px-2 py-0.5 rounded">Robotika & IoT</span>
+                      <p class="text-xs font-bold mt-1">Laboratorium Cerdas</p>
+                    </div>
+                  </div>
+
+                  <div class="rounded-2xl overflow-hidden shadow-lg border border-white/60 bg-slate-900 group relative">
+                    <img src="https://images.unsplash.com/photo-1592417817098-8f3d69104a47?w=600&auto=format&fit=crop&q=80" alt="Smart Farming Agribisnis Vokasi" class="w-full h-56 object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-2.5 left-2.5 text-white">
+                      <span class="text-[10px] font-semibold bg-emerald-600/90 px-2 py-0.5 rounded">Smart Farming</span>
+                      <p class="text-xs font-bold mt-1">Greenhouse Presisi</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="space-y-3.5 pt-6">
+                  <div class="rounded-2xl overflow-hidden shadow-lg border border-white/60 bg-slate-900 group relative">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&auto=format&fit=crop&q=80" alt="Pemesinan CNC Presisi" class="w-full h-56 object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-2.5 left-2.5 text-white">
+                      <span class="text-[10px] font-semibold bg-amber-600/90 px-2 py-0.5 rounded">Manufaktur 4.0</span>
+                      <p class="text-xs font-bold mt-1">Pemesinan CNC</p>
+                    </div>
+                  </div>
+
+                  <div class="rounded-2xl overflow-hidden shadow-lg border border-white/60 bg-slate-900 group relative">
+                    <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?w=600&auto=format&fit=crop&q=80" alt="Studio Animasi & Desain Komunikasi" class="w-full h-44 object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-2.5 left-2.5 text-white">
+                      <span class="text-[10px] font-semibold bg-purple-600/90 px-2 py-0.5 rounded">Animasi 3D</span>
+                      <p class="text-xs font-bold mt-1">Industri Kreatif</p>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Floating Live Verified Pill -->
+              <div class="absolute -bottom-4 -left-4 bg-white/95 backdrop-blur-md p-3.5 rounded-xl border border-slate-200/90 shadow-xl flex items-center gap-3 z-20">
+                <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
+                  <i data-lucide="check-check" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-bold text-slate-900">48.900+ Inovasi Karya</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  </div>
+                  <p class="text-[11px] text-slate-500">Terdaftar dari Sabang sampai Merauke</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= SECTION 2: STATISTIK EKOSISTEM SMK ================= -->
+    <section class="py-12 bg-white border-b border-slate-200/80">
+      <div class="site-container">
+        
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-xs font-bold text-blue-600 tracking-wider uppercase font-heading">Skala Transformasi Nasional</span>
+              <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">Data Demonstrasi & Simulasi</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Potensi Besar Pendidikan Kejuruan Indonesia</h2>
+          </div>
+          <p class="text-xs text-slate-500 max-w-md">
+            *Catatan: Angka di bawah merupakan data pemodelan prototipe untuk simulasi kapasitas ekosistem terpadu nasional.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-4 lg:gap-6">
+          
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div class="text-slate-500 text-xs font-medium mb-1">Sekolah Terdaftar</div>
+            <div class="text-2xl lg:text-3xl font-extrabold text-slate-900 font-heading" data-counter-target="14320" data-counter-suffix="+">14.320+</div>
+            <div class="text-[11px] text-slate-500 mt-2 flex items-center gap-1">
+              <i data-lucide="check" class="w-3.5 h-3.5 text-blue-600"></i> Terverifikasi NPSN
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div class="text-slate-500 text-xs font-medium mb-1">Karya & Inovasi Siswa</div>
+            <div class="text-2xl lg:text-3xl font-extrabold text-blue-600 font-heading" data-counter-target="48900" data-counter-suffix="+">48.900+</div>
+            <div class="text-[11px] text-slate-500 mt-2 flex items-center gap-1">
+              <i data-lucide="check" class="w-3.5 h-3.5 text-blue-600"></i> Repositori Terbuka
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div class="text-slate-500 text-xs font-medium mb-1">Provinsi Terwakili</div>
+            <div class="text-2xl lg:text-3xl font-extrabold text-slate-900 font-heading" data-counter-target="38">38</div>
+            <div class="text-[11px] text-slate-500 mt-2 flex items-center gap-1">
+              <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> 100% Seluruh Indonesia
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div class="text-slate-500 text-xs font-medium mb-1">Program Keahlian</div>
+            <div class="text-2xl lg:text-3xl font-extrabold text-slate-900 font-heading" data-counter-target="10">10</div>
+            <div class="text-[11px] text-slate-500 mt-2 flex items-center gap-1">
+              <i data-lucide="check" class="w-3.5 h-3.5 text-amber-500"></i> Bidang Unggulan Vokasi
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 col-span-2 md:col-span-1">
+            <div class="text-slate-500 text-xs font-medium mb-1">Kemitraan Industri (DUDI)</div>
+            <div class="text-2xl lg:text-3xl font-extrabold text-emerald-600 font-heading" data-counter-target="1200" data-counter-suffix="+">1.200+</div>
+            <div class="text-[11px] text-slate-500 mt-2 flex items-center gap-1">
+              <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> Peluang Hilirisasi
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= SECTION 3: SEKOLAH UNGGULAN & PILIHAN ================= -->
+    <section class="py-16 lg:py-24 bg-slate-50 border-b border-slate-200/80">
+      <div class="site-container">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <div class="institutional-badge mb-2">Institusi Terakreditasi Unggul</div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Sekolah Unggulan & Pusat Keunggulan</h2>
+            <p class="text-sm text-slate-600 mt-1 max-w-xl">
+              Institusi kejuruan dengan sarana teaching factory berstandar industri dan rekam jejak inovasi teruji.
+            </p>
+          </div>
+          <a href="pages/directory.html" class="inline-flex items-center gap-1 text-sm font-semibold text-blue-600 hover:text-blue-800 transition">
+            Lihat Seluruh Direktori Sekolah <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- Dynamic Grid hydrated by public.js -->
+        <div id="featured-schools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Fallback skeletons -->
+          <div class="editorial-card h-80 skeleton"></div>
+          <div class="editorial-card h-80 skeleton"></div>
+          <div class="editorial-card h-80 skeleton"></div>
+          <div class="editorial-card h-80 skeleton"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= SECTION 4: JELAJAHI BERDASARKAN PROVINSI ================= -->
+    <section class="py-14 bg-white border-b border-slate-200/80">
+      <div class="site-container">
+        
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold text-blue-600 uppercase tracking-wider font-heading">Distribusi Geografis</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Jelajahi Berdasarkan Wilayah Provinsi</h2>
+          </div>
+          <span class="text-xs text-slate-500">Pemerataan eksposur bagi sekolah di seluruh pelosok tanah air</span>
+        </div>
+
+        <!-- Province Pills hydrated by public.js -->
+        <div id="province-pills-container" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5">
+          <!-- Fallbacks -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= SECTION 5: KARYA SISWA PILIHAN ================= -->
+    <section class="py-16 lg:py-24 bg-slate-50 border-b border-slate-200/80">
+      <div class="site-container">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <div class="institutional-badge-gold mb-2">Showcase Portofolio Vokasi</div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Karya Nyata & Inovasi Terapan Siswa</h2>
+            <p class="text-sm text-slate-600 mt-1 max-w-xl">
+              Solusi nyata karya generasi muda SMK untuk memecahkan problematika industri, pertanian, otomotif, dan transformasi digital.
+            </p>
+          </div>
+          <a href="pages/projects.html" class="inline-flex items-center gap-1 text-sm font-semibold text-blue-600 hover:text-blue-800 transition">
+            Eksplorasi Semua Portofolio Karya <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- Dynamic Projects Grid hydrated by public.js -->
+        <div id="featured-projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Fallback skeletons -->
+          <div class="editorial-card h-96 skeleton"></div>
+          <div class="editorial-card h-96 skeleton"></div>
+          <div class="editorial-card h-96 skeleton"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= SECTION: EDUCOMMERCE & TEACHING FACTORY (TEFA) SISWA ================= -->
+    <section class="py-16 lg:py-24 bg-gradient-to-b from-white via-blue-50/20 to-white border-b border-slate-200/80">
+      <div class="site-container">
+        
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-xs font-semibold mb-3">
+              <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-emerald-600"></i>
+              Teaching Factory (TEFA) & Project-Based Learning Mandiri
+            </div>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
+              Pasar EduCommerce Siswa: <br class="hidden sm:inline">
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-indigo-600">Dukung & Beli Produk Nyata Karya Vokasi</span>
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl leading-relaxed">
+              Mewadahi karya siswa SMK dalam ekosistem e-commerce mandiri terintegrasi: Multi-Toko Jurusan (Boga, Busana, Kriya, Rekayasa & Agribisnis), pembayaran QRIS resmi, penilaian guru berbasis data penjualan, dan opsi logistik mandiri.
+            </p>
+          </div>
+          
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <a href="pages/projects.html?mode=educommerce" class="btn-primary text-xs sm:text-sm py-2.5 px-4 shadow-md bg-emerald-600 hover:bg-emerald-700 border-emerald-600 text-white">
+              <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+              <span>Kunjungi Pasar EduCommerce</span>
+            </a>
+            <button onclick="openPartnershipInquiryModal()" class="btn-secondary text-xs sm:text-sm py-2.5 px-4">
+              <i data-lucide="calendar" class="w-4 h-4 text-blue-600"></i>
+              <span>Jadwalkan Demo SMK</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Pilar Ekosistem EduCommerce Proposal Banner -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+          <div class="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:border-blue-400 transition">
+            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
+              <i data-lucide="store" class="w-5 h-5"></i>
+            </div>
+            <h4 class="text-sm font-bold text-slate-900 mb-1">1. Etalase Digital Multi-Toko</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Menghubungkan karya fisik siswa Boga, Busana, Kriya, dan Rekayasa langsung ke pasar publik yang siap diorder secara online.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:border-emerald-400 transition">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3">
+              <i data-lucide="flask-conical" class="w-5 h-5"></i>
+            </div>
+            <h4 class="text-sm font-bold text-slate-900 mb-1">2. Laboratorium Praktik (PjBL)</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Siswa belajar riset pasar, kalkulasi HPP, manajemen inventaris stok, fulfillment packing, hingga komunikasi pelanggan secara riil.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:border-amber-400 transition">
+            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3">
+              <i data-lucide="trending-up" class="w-5 h-5"></i>
+            </div>
+            <h4 class="text-sm font-bold text-slate-900 mb-1">3. Pusat Inkubasi & Penilaian Guru</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Dashboard guru menyajikan data objektif (omzet, rating, pesanan selesai) untuk mengonversi aktivitas bisnis menjadi nilai akademik PjBL.
+            </p>
+          </div>
+        </div>
+
+        <!-- Dynamic Product Cards Grid hydrated by public.js -->
+        <div id="homepage-educommerce-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Hydrated by public.js -->
+        </div>
+
+        <!-- Partnership callout footer bar -->
+        <div class="mt-10 p-6 rounded-2xl bg-navy-900 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
+          <div class="space-y-1 text-center md:text-left">
+            <span class="text-[11px] font-bold text-amber-400 uppercase tracking-wider">Kemitraan Strategis EduCommerce SMK</span>
+            <h4 class="text-base font-bold text-white">Ingin Menerapkan Ekosistem E-Commerce Mandiri di Sekolah Anda?</h4>
+            <p class="text-xs text-slate-300 max-w-xl">
+              Tersedia 3 opsi model kerjasama fleksibel: Sistem Berlangganan, Sistem Bagi Hasil (Revenue Share), atau Lisensi Penuh (Beli Putus).
+            </p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <a href="pages/about.html#proposal-kemitraan" class="text-xs font-semibold text-slate-200 hover:text-white underline underline-offset-4">
+              Baca Proposal Lengkap
+            </a>
+            <button onclick="openPartnershipInquiryModal()" class="btn-accent text-xs py-2 px-4 shadow">
+              <i data-lucide="handshake" class="w-4 h-4"></i>
+              <span>Ajukan Kerjasama / Demo</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= SECTION: BURSA KERJA ALUMNI & LOWONGAN PERUSAHAAN MITRA SMK ================= -->
+    <section class="py-16 lg:py-24 bg-slate-50 border-b border-slate-200/80">
+      <div class="site-container">
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 text-xs font-semibold mb-3">
+              <i data-lucide="briefcase" class="w-3.5 h-3.5 text-blue-600"></i>
+              Bursa Kerja Khusus (BKK) & Penyaluran Alumni SMK Mitra
+            </div>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
+              Lowongan Kerja Setelah Lulus <span class="text-blue-600">Khusus SMK Mitra</span>
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl leading-relaxed">
+              Membantu siswa-siswi kelas XII & alumni dari SMK yang bekerja sama dengan kami dalam mendapatkan pekerjaan resmi di perusahaan mitra industri (DUDI) yang sedang membutuhkan tenaga kerja — transparan & bebas pungutan biaya.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <a href="pages/jobs.html" class="btn-primary text-xs sm:text-sm py-2.5 px-4 shadow-md">
+              <i data-lucide="search" class="w-4 h-4"></i>
+              <span>Lihat Semua Lowongan BKK</span>
+            </a>
+            <button type="button" onclick="openPartnerCompanyModal()" class="btn-secondary text-xs sm:text-sm py-2.5 px-4">
+              <i data-lucide="building-2" class="w-4 h-4 text-emerald-600"></i>
+              <span>Perusahaan: Pasang Lowongan</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Jobs Grid hydrated by public.js -->
+        <div id="homepage-jobs-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Hydrated by public.js -->
+        </div>
+
+        <!-- Exclusive BKK & Industry Partner Bar -->
+        <div class="mt-8 p-5 rounded-2xl bg-white border border-blue-200/80 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <div class="text-xs">
+              <strong class="text-slate-900 text-sm block">Akses Prioritas Khusus Siswa/Alumni SMK yang Bekerjasama</strong>
+              <span class="text-slate-600">Pelamar tervalidasi melalui NPSN sekolah mitra, BKK sekolah, serta portofolio karya nyata siswa tanpa biaya calo/pungli.</span>
+            </div>
+          </div>
+          <a href="pages/jobs.html" class="text-xs font-bold text-blue-600 hover:text-blue-800 whitespace-nowrap flex items-center gap-1">
+            Lamar & Cek Status Tiket <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= SECTION 6: PRESTASI DAN INOVASI SISWA ================= -->
+    <section class="py-16 bg-white border-b border-slate-200/80">
+      <div class="site-container">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold text-amber-600 uppercase tracking-wider font-heading">Keunggulan & Daya Saing</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-0.5">Prestasi Nasional & Internasional</h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Catatan medali emas WorldSkills, LKS Nasional, dan Festival Kewirausahaan FIKSI.
+            </p>
+          </div>
+          <a href="pages/achievements.html" class="inline-flex items-center gap-1 text-sm font-semibold text-amber-700 hover:text-amber-900 transition">
+            Lihat Seluruh Penghargaan <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- Homepage Achievements hydrated by public.js -->
+        <div id="homepage-achievements-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Hydrated by JS -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= SECTION 7: 10 BIDANG KEAKHLIAN VOKASI ================= -->
+    <section class="py-16 bg-slate-50 border-b border-slate-200/80">
+      <div class="site-container">
+        
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <div class="institutional-badge mb-2">Spektrum Kompetensi Terpadu</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">10 Rumpun Bidang Keahlian Vokasi</h2>
+          <p class="text-sm text-slate-600 mt-2">
+            Penyelarasan kurikulum kejuruan dengan peta jalan industri masa depan Indonesia.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          
+          <a href="pages/projects.html?category=Teknologi+%26+Rekayasa" class="editorial-card p-5 text-center group hover:border-blue-500">
+            <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 mx-auto mb-3 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition">
+              <i data-lucide="cpu" class="w-6 h-6"></i>
+            </div>
+            <h4 class="text-xs font-bold text-slate-900 group-hover:text-blue-600 transition">Teknologi Rekayasa</h4>
+            <p class="text-[11px] text-slate-500 mt-1">Mekatronika, Listrik, Mesin</p>
+          </a>
+
+          <a href="pages/projects.html?category=Teknologi+Informasi+%26+AI" class="editorial-card p-5 text-center group hover:border-blue-500">
+            <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 mx-auto mb-3 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition">
+              <i data-lucide="terminal" class="w-6 h-6"></i>
+            </div>
+            <h4 class="text-xs font-bold text-slate-900 group-hover:text-indigo-600 transition">TIK & AI Terapan</h4>
+            <p class="text-[11px] text-slate-500 mt-1">RPL, Cyber Security, Cloud</p>
+          </a>
+
+          <a href="pages/projects.html?category=Otomotif+%26+Mobilitas+Listrik" class="editorial-card p-5 text-center group hover:border-blue-500">
+            <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 mx-auto mb-3 flex items-center justify-center group-hover:bg-amber-600 group-hover:text-white transition">
+              <i data-lucide="truck" class="w-6 h-6"></i>
+            </div>
+            <h4 class="text-xs font-bold text-slate-900 group-hover:text-amber-600 transition">Otomotif & EV</h4>
+            <p class="text-[11px] text-slate-500 mt-1">Konversi EV, Bodi, Mesin</p>
+          </a>
+
+          <a href="pages/projects.html?category=Pertanian+%26+Agroteknologi" class="editorial-card p-5 text-center group hover:border-blue-500">
+            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 mx-auto mb-3 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition">
+              <i data-lucide="sprout" class="w-6 h-6"></i>
+            </div>
+            <h4 class="text-xs font-bold text-slate-900 group-hover:text-emerald-600 transition">Agroteknologi</h4>
+            <p class="text-[11px] text-slate-500 mt-1">Smart Farming, Pangan</p>
+          </a>
+
+          <a href="pages/projects.html?category=Desain+Komunikasi+Visual" class="editorial-card p-5 text-center group hover:border-blue-500">
+            <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 mx-auto mb-3 flex items-center justify-center group-hover:bg-rose-600 group-hover:text-white transition">
+              <i data-lucide="palette" class="w-6 h-6"></i>
+            </div>
+            <h4 class="text-xs font-bold text-slate-900 group-hover:text-rose-600 transition">Desain & Kemasan</h4>
+            <p class="text-[11px] text-slate-500 mt-1">DKV, Rebranding UMKM</p>
+          </a>
+
+          <a href="pages/projects.html?category=Animasi+%26+Multimedia" class="editorial-card p-5 text-center group hover:border-blue-500">
+            <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 mx-auto mb-3 flex items-center justify-center group-hover:bg-purple-600 group-hover:text-white transition">
+              <i data-lucide="film" class="w-6 h-6"></i>
+            </div>
+            <h4 class="text-xs font-bold text-slate-900 group-hover:text-purple-600 transition">Animasi & Game</h4>
+            <p class="text-[11px] text-slate-500 mt-1">3D Maya, Unreal, Game Dev</p>
+          </a>
+
+          <a href="pages/projects.html?category=Kuliner+%26+Food+Technology" class="editorial-card p-5 text-center group hover:border-blue-500">
+            <div class="w-12 h-12 rounded-xl bg-orange-50 text-orange-600 mx-auto mb-3 flex items-center justify-center group-hover:bg-orange-600 group-hover:text-white transition">
+              <i data-lucide="coffee" class="w-6 h-6"></i>
+            </div>
+            <h4 class="text-xs font-bold text-slate-900 group-hover:text-orange-600 transition">Tata Boga & Kuliner</h4>
+            <p class="text-[11px] text-slate-500 mt-1">Food Tech, P-IRT, Pastry</p>
+          </a>
+
+          <a href="pages/projects.html?category=Kesehatan+%26+Rekayasa+Medis" class="editorial-card p-5 text-center group hover:border-blue-500">
+            <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 mx-auto mb-3 flex items-center justify-center group-hover:bg-teal-600 group-hover:text-white transition">
+              <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+            </div>
+            <h4 class="text-xs font-bold text-slate-900 group-hover:text-teal-600 transition">Kesehatan Terapan</h4>
+            <p class="text-[11px] text-slate-500 mt-1">Telemedis, Farmasi Komunitas</p>
+          </a>
+
+          <a href="pages/projects.html?category=Bisnis+%26+Manajemen+Digital" class="editorial-card p-5 text-center group hover:border-blue-500">
+            <div class="w-12 h-12 rounded-xl bg-cyan-50 text-cyan-600 mx-auto mb-3 flex items-center justify-center group-hover:bg-cyan-600 group-hover:text-white transition">
+              <i data-lucide="briefcase" class="w-6 h-6"></i>
+            </div>
+            <h4 class="text-xs font-bold text-slate-900 group-hover:text-cyan-600 transition">Bisnis & Logistik</h4>
+            <p class="text-[11px] text-slate-500 mt-1">Retail Modern, E-Commerce</p>
+          </a>
+
+          <a href="pages/projects.html" class="editorial-card p-5 text-center group hover:border-blue-500 bg-navy-900 text-white flex flex-col justify-center items-center">
+            <div class="w-12 h-12 rounded-xl bg-white/10 text-amber-400 mx-auto mb-2 flex items-center justify-center">
+              <i data-lucide="layers" class="w-6 h-6"></i>
+            </div>
+            <h4 class="text-xs font-bold text-white">Semua Bidang</h4>
+            <p class="text-[11px] text-slate-400 mt-0.5">Lihat 140+ Konsentrasi</p>
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= SECTION 8: MENGAPA EKSPOSUR DIGITAL PENTING? (BENTO GRID) ================= -->
+    <section class="py-16 lg:py-24 bg-white border-b border-slate-200/80">
+      <div class="site-container">
+        
+        <div class="max-w-2xl mx-auto text-center mb-14">
+          <div class="institutional-badge mb-2">Relevansi Pengawasan & Kebijakan</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Mengapa Ekosistem Digital Ini Penting?</h2>
+          <p class="text-sm text-slate-600 mt-2">
+            Mewujudkan asas kepatutan, keterbukaan informasi pelayanan publik, dan keadilan akses bagi seluruh peserta didik vokasi Indonesia.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          
+          <!-- Bento Card 1 -->
+          <div class="md:col-span-7 p-7 rounded-3xl bg-slate-900 text-white relative overflow-hidden flex flex-col justify-between">
+            <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-blue-600/30 border border-blue-400/30 text-blue-400 flex items-center justify-center mb-5">
+                <i data-lucide="scale" class="w-6 h-6"></i>
+              </div>
+              <span class="text-xs font-semibold text-blue-400 uppercase tracking-wider">Aspek Ombudsman & Pelayanan Publik</span>
+              <h3 class="text-xl font-bold text-white mt-1 mb-3">Transparansi & Pemerataan Akses Informasi</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Mencegah kesenjangan eksposur antara sekolah di kota-kota besar dengan sekolah di wilayah 3T. Setiap sekolah mendapatkan panggung institusional terverifikasi yang setara di mata calon siswa, orang tua, dan mitra industri.
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-slate-800 flex items-center gap-3 text-xs text-slate-400">
+              <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
+              <span>Menjamin hak masyarakat atas informasi mutu pendidikan yang kredibel</span>
+            </div>
+          </div>
+
+          <!-- Bento Card 2 -->
+          <div class="md:col-span-5 p-7 rounded-3xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-5">
+                <i data-lucide="link-2" class="w-6 h-6"></i>
+              </div>
+              <span class="text-xs font-semibold text-amber-700 uppercase tracking-wider">Sinergi Industri (DUDI)</span>
+              <h3 class="text-xl font-bold text-slate-900 mt-1 mb-3">Link & Match Nyata Berbasis Bukti Karya</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Industri tidak lagi hanya menilai kompetensi lulusan berdasarkan ijazah kertas, melainkan langsung menginspeksi dokumentasi teknis, prototipe, dan kesiapan teknologi (TRL) yang dihasilkan siswa.
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-slate-200 text-xs text-slate-500 flex items-center gap-2">
+              <i data-lucide="trending-up" class="w-4 h-4 text-blue-600"></i>
+              <span>Akselerasi serapan lulusan ke dunia kerja</span>
+            </div>
+          </div>
+
+          <!-- Bento Card 3 -->
+          <div class="md:col-span-5 p-7 rounded-3xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-5">
+                <i data-lucide="award" class="w-6 h-6"></i>
+              </div>
+              <span class="text-xs font-semibold text-emerald-700 uppercase tracking-wider">Apresiasi & Perlindungan</span>
+              <h3 class="text-xl font-bold text-slate-900 mt-1 mb-3">Validasi Portofolio & Hak Cipta Siswa</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Memberikan pengakuan formal terhadap inovasi yang diciptakan siswa selama masa studi. Setiap karya terdokumentasi rapi beserta guru pembimbing dan sekolah asalnya.
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-slate-200 text-xs text-slate-500 flex items-center gap-2">
+              <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+              <span>Perlindungan kekayaan intelektual muda</span>
+            </div>
+          </div>
+
+          <!-- Bento Card 4 -->
+          <div class="md:col-span-7 p-7 rounded-3xl bg-gradient-to-br from-blue-900 to-navy-950 text-white relative overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 rounded-xl bg-white/10 text-white flex items-center justify-center mb-5">
+                <i data-lucide="globe" class="w-6 h-6"></i>
+              </div>
+              <span class="text-xs font-semibold text-amber-400 uppercase tracking-wider">Kedaulatan Institusi</span>
+              <h3 class="text-xl font-bold text-white mt-1 mb-3">Penegasan Kedaulatan Domain Resmi Sekolah</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Platform nasional ini menghormati kepemilikan mandiri masing-masing sekolah. Profil sekolah menyajikan tautan resmi menuju website independen sekolah, bertindak sebagai gerbang agregasi dan visibilitas nasional tanpa mengambil alih properti digital institusi.
+              </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-blue-800/60 flex items-center justify-between text-xs text-slate-300">
+              <span>Satu Ekosistem, Ribuan Identitas Berdaulat</span>
+              <i data-lucide="check-circle" class="w-4 h-4 text-amber-400"></i>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= SECTION 9: CARA SEKOLAH BERGABUNG ================= -->
+    <section class="py-16 bg-slate-50 border-b border-slate-200/80">
+      <div class="site-container">
+        
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <div class="institutional-badge mb-2">Alur Partisipasi Mandiri</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">4 Langkah Sekolah Bergabung ke Ekosistem</h2>
+          <p class="text-sm text-slate-600 mt-2">
+            Prosedur registrasi dan kurasi konten yang mudah, aman, dan dapat dipertanggungjawabkan.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+          
+          <div class="editorial-card p-6 relative">
+            <span class="text-4xl font-extrabold text-blue-100 font-heading block mb-3">01</span>
+            <h4 class="text-base font-bold text-slate-900 mb-2">Verifikasi NPSN</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Operator sekolah mendaftar menggunakan NPSN resmi dan diverifikasi oleh Administrator Nasional untuk menjamin keabsahan institusi.
+            </p>
+          </div>
+
+          <div class="editorial-card p-6 relative">
+            <span class="text-4xl font-extrabold text-blue-100 font-heading block mb-3">02</span>
+            <h4 class="text-base font-bold text-slate-900 mb-2">Lengkapi Profil</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Memasukkan data sambutan kepala sekolah, visi-misi, fasilitas laboratorium, program keahlian, dan menautkan website resmi sekolah.
+            </p>
+          </div>
+
+          <div class="editorial-card p-6 relative">
+            <span class="text-4xl font-extrabold text-blue-100 font-heading block mb-3">03</span>
+            <h4 class="text-base font-bold text-slate-900 mb-2">Unggah Karya Siswa</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Mendaftarkan karya inovatif siswa lengkap dengan dokumentasi foto proses, masalah yang dipecahkan, alat teknologi, dan tingkat TRL.
+            </p>
+          </div>
+
+          <div class="editorial-card p-6 relative">
+            <span class="text-4xl font-extrabold text-blue-100 font-heading block mb-3">04</span>
+            <h4 class="text-base font-bold text-slate-900 mb-2">Tayang Nasional</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Setelah disetujui melalui sistem moderasi, karya dan profil sekolah dapat ditemukan oleh masyarakat, investor, dan mitra industri global.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= SECTION 10: CTA UNTUK SEKOLAH & MITRA ================= -->
+    <section class="py-16 lg:py-20 bg-navy-950 text-white relative overflow-hidden">
+      <div class="site-container relative z-10 text-center max-w-3xl mx-auto">
+        
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/30 text-xs font-semibold mb-4">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          Peluang Kolaborasi Nasional
+        </div>
+
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-4 leading-tight">
+          Siapkah Sekolah Anda Menjadi Bagian dari Etalase Vokasi Dunia?
+        </h2>
+
+        <p class="text-sm sm:text-base text-slate-300 mb-8 leading-relaxed">
+          Mari berkolaborasi memperluas visibilitas karya siswa, membuka jalan kemitraan industri, dan meningkatkan kepercayaan publik terhadap keunggulan pendidikan kejuruan Indonesia.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3.5">
+          <a href="pages/login.html" class="btn-accent px-6 py-3">
+            <i data-lucide="log-in" class="w-4 h-4"></i>
+            <span>Masuk ke Dashboard Sekolah</span>
+          </a>
+
+          <a href="pages/about.html" class="btn-secondary px-6 py-3 bg-transparent text-white border-white/30 hover:bg-white/10">
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+            <span>Baca Pedoman Tata Kelola</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= SECTION 11: FOOTER INSTITUSIONAL ================= -->
+  <footer class="bg-slate-900 text-slate-400 text-xs py-14 border-t border-slate-800">
+    <div class="site-container">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-slate-800">
+        
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold">
+              <i data-lucide="award" class="w-5 h-5 text-amber-300"></i>
+            </div>
+            <div>
+              <span class="text-base font-bold text-white font-heading tracking-tight">VOKASI INDONESIA</span>
+              <p class="text-[10px] text-slate-500 uppercase tracking-wider">Ekosistem Digital SMK Nasional</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed max-w-sm">
+            Inisiatif prototipe transformasi digital pendidikan vokasi yang diajukan sebagai gagasan program pengawasan dan keterbukaan pelayanan publik kepada Ombudsman Republik Indonesia.
+          </p>
+          <div class="flex items-center gap-2 text-[11px] text-amber-400 bg-amber-500/10 border border-amber-500/20 px-3 py-1.5 rounded-lg max-w-sm">
+            <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+            <span>Prototipe percontohan independen • Bukan publikasi resmi kementerian</span>
+          </div>
+        </div>
+
+        <div class="md:col-span-2 space-y-3">
+          <h4 class="text-xs font-bold text-white uppercase tracking-wider font-heading">Menu Navigasi</h4>
+          <ul class="space-y-2">
+            <li><a href="index.html" class="hover:text-white transition">Beranda</a></li>
+            <li><a href="pages/directory.html" class="hover:text-white transition">Direktori Sekolah</a></li>
+            <li><a href="pages/projects.html" class="hover:text-white transition">Karya Siswa</a></li>
+            <li><a href="pages/jobs.html" class="hover:text-blue-400 transition text-blue-300 font-semibold flex items-center gap-1"><i data-lucide="briefcase" class="w-3 h-3"></i> Lowongan Kerja Alumni</a></li>
+            <li><a href="pages/projects.html?mode=educommerce" class="hover:text-emerald-400 transition text-emerald-300 font-semibold flex items-center gap-1"><i data-lucide="shopping-bag" class="w-3 h-3"></i> EduCommerce TEFA</a></li>
+            <li><a href="pages/achievements.html" class="hover:text-white transition">Prestasi</a></li>
+            <li><a href="pages/about.html" class="hover:text-white transition">Tentang Program</a></li>
+            <li><a href="pages/about.html#proposal-kemitraan" class="hover:text-white transition text-amber-300">Proposal Kemitraan SMK</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-2 space-y-3">
+          <h4 class="text-xs font-bold text-white uppercase tracking-wider font-heading">Akses Khusus</h4>
+          <ul class="space-y-2">
+            <li><a href="pages/login.html" class="hover:text-white transition">Login Owner Sekolah</a></li>
+            <li><a href="pages/login.html?role=admin" class="hover:text-white transition">Login Admin Nasional</a></li>
+            <li><a href="pages/about.html#tata-kelola" class="hover:text-white transition">Tata Kelola & Privasi</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="text-xs font-bold text-white uppercase tracking-wider font-heading">Hubungi Tim Advokasi</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Kemitraan Transformasi Digital Vokasi Indonesia<br>
+            Email: <span class="text-white font-mono">advokasi@vokasi.or.id</span><br>
+            Hotline: <span class="text-white font-mono">0812-9988-7766</span>
+          </p>
+          <div class="text-[11px] text-slate-500 pt-2">
+            Mendukung asas transparansi pelayanan publik sesuai UU No. 37 Tahun 2008 tentang Ombudsman Republik Indonesia.
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
+        <p>© 2026 Vokasi Indonesia. Ekosistem Digital SMK Nasional.</p>
+        <div class="flex items-center gap-4">
+          <a href="pages/about.html" class="hover:text-slate-300 transition">Transparansi Publik</a>
+          <a href="pages/about.html#keamanan" class="hover:text-slate-300 transition">Keamanan Data Siswa</a>
+          <a href="pages/about.html#disclaimer" class="hover:text-slate-300 transition">Batasan Prototipe</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Core Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/public.js"></script>
+</body>
+</html>

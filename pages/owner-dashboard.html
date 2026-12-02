@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Owner Sekolah — Vokasi Indonesia</title>
+  <meta name="description" content="Area privat bagi pengelola sekolah menengah kejuruan untuk memutakhirkan informasi, mengelola portofolio karya siswa, dan memantau analitik.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#070F1E',
+              900: '#0A192F',
+              800: '#162B4D',
+              700: '#1E3A5F',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts, Lucide Icons & Chart.js -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Custom Core & Component Styles -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased flex flex-col min-h-screen">
+
+  <div class="flex h-screen overflow-hidden">
+    
+    <!-- ================= SIDEBAR ================= -->
+    <aside id="owner-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-navy-950 text-slate-300 flex flex-col border-r border-navy-800/80 transition-transform duration-300 -translate-x-full lg:translate-x-0 lg:static shrink-0">
+      
+      <!-- Brand & School Switcher -->
+      <div class="p-5 border-b border-navy-800/80">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold shadow-md shrink-0">
+            <i data-lucide="award" class="w-5 h-5 text-amber-300"></i>
+          </div>
+          <div>
+            <span class="font-heading font-black text-sm text-white block">VOKASI INDONESIA</span>
+            <span class="text-[10px] text-blue-400 font-semibold tracking-wider uppercase">Portal Owner Sekolah</span>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-navy-900 border border-navy-800 flex items-center gap-2.5">
+          <img id="owner-school-logo" src="" alt="Logo" class="w-8 h-8 rounded-lg object-cover bg-white shrink-0">
+          <div class="min-w-0">
+            <span id="owner-school-name" class="text-xs font-bold text-white block truncate">SMK Negeri 1 Semarang</span>
+            <span class="text-[10px] text-emerald-400 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Akun Terverifikasi
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Menu -->
+      <nav class="flex-1 p-4 space-y-1 overflow-y-auto text-xs font-medium">
+        <a href="#overview" class="dashboard-nav-item active flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-blue-600 text-white transition" data-tab="overview">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>Overview</span>
+        </a>
+
+        <a href="#karya" class="dashboard-nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition" data-tab="karya">
+          <i data-lucide="lightbulb" class="w-4 h-4"></i>
+          <span>Kelola Karya Siswa</span>
+        </a>
+
+        <!-- EduCommerce & TEFA Market (Proposal EduCommerce) -->
+        <a href="#educommerce" class="dashboard-nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition" data-tab="educommerce">
+          <div class="flex items-center gap-3">
+            <i data-lucide="shopping-bag" class="w-4 h-4 text-emerald-400"></i>
+            <span>EduCommerce & TEFA</span>
+          </div>
+          <span id="owner-badge-orders-count" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">3</span>
+        </a>
+
+        <!-- Bursa Kerja Khusus (BKK) & Penyaluran Alumni -->
+        <a href="#bkk" class="dashboard-nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition" data-tab="bkk">
+          <div class="flex items-center gap-3">
+            <i data-lucide="briefcase" class="w-4 h-4 text-sky-400"></i>
+            <span>Bursa Kerja (BKK)</span>
+          </div>
+          <span id="owner-badge-bkk-count" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/20 text-sky-400 border border-sky-500/40">2</span>
+        </a>
+
+        <a href="#program" class="dashboard-nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition" data-tab="program">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span>Program Keahlian</span>
+        </a>
+
+        <a href="#prestasi" class="dashboard-nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition" data-tab="prestasi">
+          <i data-lucide="trophy" class="w-4 h-4"></i>
+          <span>Prestasi Sekolah</span>
+        </a>
+
+        <a href="#profil" class="dashboard-nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition" data-tab="profil">
+          <i data-lucide="school" class="w-4 h-4"></i>
+          <span>Profil Sekolah</span>
+        </a>
+
+        <a href="#website" class="dashboard-nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition" data-tab="website">
+          <i data-lucide="globe" class="w-4 h-4 text-amber-400"></i>
+          <span class="text-amber-200">Website Mandiri</span>
+        </a>
+
+        <a href="#analitik" class="dashboard-nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition" data-tab="analitik">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+          <span>Statistik & Analitik</span>
+        </a>
+
+        <div class="pt-4 mt-4 border-t border-navy-800/80">
+          <a href="#" class="dashboard-nav-item flex items-center gap-3 px-3.5 py-2 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition" data-tab="preview">
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            <span>Preview Profil Publik</span>
+          </a>
+          <a href="#" class="dashboard-nav-item flex items-center gap-3 px-3.5 py-2 rounded-xl text-rose-400 hover:bg-rose-950/30 transition" data-tab="logout">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            <span>Keluar Sesi</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="p-4 border-t border-navy-800/80 text-[11px] text-slate-500 text-center">
+        <span>SMK Negeri 1 Semarang • Portal</span>
+      </div>
+
+    </aside>
+
+    <!-- ================= MAIN CONTENT AREA ================= -->
+    <div class="flex-1 flex flex-col min-w-0 overflow-y-auto">
+      
+      <!-- Topbar Header -->
+      <header class="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between sticky top-0 z-30">
+        <div class="flex items-center gap-3">
+          <button id="toggle-owner-sidebar" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 font-heading">Dashboard Pengelola Sekolah</h1>
+            <p class="text-xs text-slate-500 hidden sm:block">Kelola konten institusi dan publikasi portofolio siswa</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="../index.html" class="btn-secondary text-xs py-1.5 px-3 hidden sm:inline-flex">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+            Kembali ke Portal Publik
+          </a>
+          
+          <div class="flex items-center gap-2 pl-3 border-l border-slate-200">
+            <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs">
+              <i data-lucide="user" class="w-4 h-4"></i>
+            </div>
+            <div class="hidden md:block text-left text-xs">
+              <span id="owner-user-name" class="font-bold text-slate-800 block">Drs. Hendro Wibowo</span>
+              <span class="text-[10px] text-slate-400">Kepala Sekolah</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Container -->
+      <div class="p-6 max-w-7xl w-full mx-auto space-y-6">
+
+        <!-- ================= PANEL 1: OVERVIEW ================= -->
+        <div id="panel-overview" class="owner-tab-panel space-y-6">
+          
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <div class="text-slate-500 text-xs font-medium mb-1">Total Karya Siswa</div>
+              <div id="overview-total-projects" class="text-2xl font-bold text-slate-900 font-heading">0</div>
+              <div class="text-[11px] text-blue-600 mt-2 flex items-center gap-1">
+                <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i> Repositori Terdata
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <div class="text-slate-500 text-xs font-medium mb-1">Karya Terpublikasi</div>
+              <div id="overview-published-projects" class="text-2xl font-bold text-emerald-600 font-heading">0</div>
+              <div class="text-[11px] text-emerald-600 mt-2 flex items-center gap-1">
+                <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> Tayang di Showcase Nasional
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <div class="text-slate-500 text-xs font-medium mb-1">Rekor Prestasi</div>
+              <div id="overview-achievements" class="text-2xl font-bold text-amber-500 font-heading">0</div>
+              <div class="text-[11px] text-amber-600 mt-2 flex items-center gap-1">
+                <i data-lucide="award" class="w-3.5 h-3.5"></i> Medali & Penghargaan
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <div class="text-slate-500 text-xs font-medium mb-1">Kelengkapan Profil</div>
+              <div id="overview-completeness" class="text-2xl font-bold text-slate-900 font-heading">95%</div>
+              <div class="text-[11px] text-slate-500 mt-2 flex items-center gap-1">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-blue-600"></i> Siap Audit Ombudsman
+              </div>
+            </div>
+          </div>
+
+          <!-- Traffic Chart & Quick Actions -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-8 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="text-sm font-bold text-slate-900 font-heading">Tren Kunjungan Profil Sekolah (Simulasi)</h3>
+                  <p class="text-xs text-slate-500">Estimasi impresi publik dalam 6 bulan terakhir</p>
+                </div>
+                <span class="text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full">+24% Bulan Ini</span>
+              </div>
+              <div class="h-64">
+                <canvas id="overview-traffic-chart"></canvas>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900 mb-3 font-heading">Tindakan Cepat</h3>
+                <div class="space-y-2">
+                  <button onclick="openAddProjectModal()" class="w-full btn-primary text-xs py-2.5 justify-start">
+                    <i data-lucide="plus-circle" class="w-4 h-4 text-white"></i>
+                    <span>Tambah Karya Siswa Baru</span>
+                  </button>
+                  <button onclick="openAddProgramModal()" class="w-full btn-secondary text-xs py-2.5 justify-start">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                    <span>Tambah Program Keahlian</span>
+                  </button>
+                  <button onclick="renderActiveTab('website')" class="w-full btn-secondary text-xs py-2.5 justify-start">
+                    <i data-lucide="globe" class="w-4 h-4 text-blue-600"></i>
+                    <span>Perbarui Website Mandiri</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/60 mt-4 text-xs text-slate-600">
+                <strong class="text-blue-900 block font-bold mb-1">Tata Kelola Mandiri:</strong>
+                Sekolah memiliki otonomi penuh untuk memperbarui konten dan mengajukan karya ke Showcase Nasional.
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Projects Table -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-900 font-heading">Daftar Karya Terkini</h3>
+              <button onclick="renderActiveTab('karya')" class="text-xs font-semibold text-blue-600 hover:text-blue-800">
+                Lihat Seluruh Karya →
+              </button>
+            </div>
+            <div class="data-table-container border-0 rounded-none">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Judul Karya Siswa</th>
+                    <th>Kategori</th>
+                    <th>Status Publikasi</th>
+                    <th>Tahun</th>
+                    <th class="text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="overview-recent-projects-tbody">
+                  <!-- Hydrated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ================= PANEL 2: KELOLA KARYA SISWA (CRUD) ================= -->
+        <div id="panel-karya" class="owner-tab-panel hidden space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-bold text-slate-900 font-heading">Manajemen Karya & Inovasi Siswa</h2>
+              <p class="text-xs text-slate-500">Tambah, ubah, pratinjau, atau hapus portofolio proyek karya siswa</p>
+            </div>
+            <button onclick="openAddProjectModal()" class="btn-primary text-xs py-2.5 px-4 shadow-sm">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Tambah Karya Baru</span>
+            </button>
+          </div>
+
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Karya Siswa</th>
+                  <th>Kategori</th>
+                  <th>Status</th>
+                  <th>Tim Siswa</th>
+                  <th>Tahun</th>
+                  <th class="text-right">Kelola (CRUD)</th>
+                </tr>
+              </thead>
+              <tbody id="owner-projects-table-tbody">
+                <!-- Hydrated by owner-dashboard.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ================= PANEL EDUCOMMERCE & TEFA MARKET (PROPOSAL IMPLEMENTASI) ================= -->
+        <div id="panel-educommerce" class="owner-tab-panel hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 uppercase tracking-wider">Ekosistem EduCommerce Mandiri</span>
+                <span class="text-xs text-emerald-600 font-bold flex items-center gap-1">
+                  <i data-lucide="store" class="w-3.5 h-3.5"></i> Teaching Factory (TEFA) & PjBL
+                </span>
+              </div>
+              <h2 class="text-xl font-bold text-slate-900 font-heading">Manajemen Toko & Penjualan Produk Siswa</h2>
+              <p class="text-xs text-slate-500">Mewadahi karya dan produk siswa dalam satu aplikasi terintegrasi untuk mendukung kurikulum kewirausahaan dan TEFA.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="openAddEduProductModal()" class="btn-primary text-xs py-2 px-3.5 bg-emerald-600 hover:bg-emerald-700 text-white">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                <span>Tambah Produk TEFA Baru</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Top Stat Cards (Omzet, Produk, Pesanan, Siswa) -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <span class="text-[11px] text-slate-500 block mb-1">Total Omzet Penjualan TEFA</span>
+              <div id="owner-kpi-tefa-revenue" class="text-xl font-black text-emerald-600 font-heading">Rp 0</div>
+              <span class="text-[10px] text-slate-400 mt-1 block">Kas mandiri & bagi hasil siswa</span>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <span class="text-[11px] text-slate-500 block mb-1">Produk Aktif di Etalase</span>
+              <div id="owner-kpi-tefa-products" class="text-xl font-black text-slate-900 font-heading">0</div>
+              <span class="text-[10px] text-slate-400 mt-1 block">Multi-toko boga, busana, kriya</span>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <span class="text-[11px] text-slate-500 block mb-1">Pesanan Masuk</span>
+              <div id="owner-kpi-tefa-orders" class="text-xl font-black text-blue-600 font-heading">0</div>
+              <span class="text-[10px] text-blue-600 mt-1 block">Pick-up bengkel & kurir</span>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <span class="text-[11px] text-slate-500 block mb-1">Siswa Dinilai Praktik PjBL</span>
+              <div id="owner-kpi-tefa-students" class="text-xl font-black text-purple-600 font-heading">0</div>
+              <span class="text-[10px] text-purple-600 mt-1 block">Portofolio emas terdata</span>
+            </div>
+          </div>
+
+          <!-- Sub-Tab Navigation Bar -->
+          <div class="flex items-center gap-2 border-b border-slate-200 pb-2">
+            <button id="owner-subtab-btn-products" onclick="switchOwnerEduSubtab('products')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white transition">
+              1. Inventaris & Multi-Toko Jurusan
+            </button>
+            <button id="owner-subtab-btn-orders" onclick="switchOwnerEduSubtab('orders')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+              2. Pesanan Masuk & Logistik (Order Intake)
+            </button>
+            <button id="owner-subtab-btn-teacher" onclick="switchOwnerEduSubtab('teacher')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+              3. Dashboard Laporan Guru (Penilaian TEFA / PjBL)
+            </button>
+          </div>
+
+          <!-- SUBTAB 1: INVENTARIS PRODUK MULTI-TOKO -->
+          <div id="owner-edu-subtab-products" class="space-y-4">
+            <div class="flex items-center justify-between gap-3 flex-wrap">
+              <div class="flex items-center gap-2">
+                <button onclick="filterOwnerEduProducts('all')" class="owner-store-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white" data-store="all">Semua Toko</button>
+                <button onclick="filterOwnerEduProducts('Toko Boga')" class="owner-store-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200" data-store="Toko Boga">Toko Boga</button>
+                <button onclick="filterOwnerEduProducts('Toko Busana')" class="owner-store-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200" data-store="Toko Busana">Toko Busana</button>
+                <button onclick="filterOwnerEduProducts('Toko Kriya')" class="owner-store-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200" data-store="Toko Kriya">Toko Kriya</button>
+                <button onclick="filterOwnerEduProducts('Toko Rekayasa & IoT')" class="owner-store-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200" data-store="Toko Rekayasa & IoT">Toko Rekayasa & IoT</button>
+              </div>
+            </div>
+
+            <div class="data-table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Item Produk & Foto</th>
+                    <th>Toko Jurusan</th>
+                    <th>Siswa Pembuat (Portofolio)</th>
+                    <th>Harga Jual</th>
+                    <th>Stok Tersedia</th>
+                    <th>Terjual</th>
+                    <th>Status</th>
+                    <th class="text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="owner-edu-products-tbody">
+                  <!-- Hydrated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- SUBTAB 2: PESANAN MASUK & MANAJEMEN LOGISTIK -->
+          <div id="owner-edu-subtab-orders" class="hidden space-y-4">
+            <div class="p-3 bg-blue-50 border border-blue-200 rounded-xl text-xs text-blue-900 flex items-center gap-2">
+              <i data-lucide="info" class="w-4 h-4 text-blue-600 shrink-0"></i>
+              <span>Opsi penyerahan barang melatih manajemen logistik siswa: pengambilan di sekolah (pick-up bengkel) atau pengiriman kurir lokal.</span>
+            </div>
+
+            <div class="data-table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>No. Pesanan & Tanggal</th>
+                    <th>Pemesan & Kontak</th>
+                    <th>Rincian Produk</th>
+                    <th>Total Pembayaran</th>
+                    <th>Metode Penyerahan</th>
+                    <th>Status Pesanan</th>
+                    <th class="text-right">Aksi Logistik</th>
+                  </tr>
+                </thead>
+                <tbody id="owner-edu-orders-tbody">
+                  <!-- Hydrated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- SUBTAB 3: DASHBOARD LAPORAN GURU (PENILAIAN TEFA / PjBL) -->
+          <div id="owner-edu-subtab-teacher" class="hidden space-y-4">
+            <div class="p-4 bg-emerald-50 border border-emerald-200 rounded-xl space-y-1">
+              <div class="flex items-center gap-2 text-emerald-900 font-bold text-xs uppercase">
+                <i data-lucide="award" class="w-4 h-4"></i>
+                Prinsip Penilaian Objektif Berbasis Data Riil (Proposal Bab 3 & 4)
+              </div>
+              <p class="text-xs text-emerald-800 leading-relaxed">
+                Guru kewirausahaan dapat memantau performa penjualan tiap siswa sebagai acuan penilaian praktik Teaching Factory berdasarkan metrik nyata: trafik kunjungan toko, produk terjual, dan konversi penjualan.
+              </p>
+            </div>
+
+            <div class="data-table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Nama Siswa & Kelas</th>
+                    <th>Rumpun / Toko Jurusan</th>
+                    <th>Produk Dikelola</th>
+                    <th>Kunjungan Toko</th>
+                    <th>Produk Terjual</th>
+                    <th>Total Omzet Siswa</th>
+                    <th>Nilai Praktik Guru</th>
+                    <th>Catatan Evaluasi Guru</th>
+                    <th class="text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="owner-edu-teacher-tbody">
+                  <!-- Hydrated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ================= PANEL BURSA KERJA KHUSUS (BKK) & ALUMNI ================= -->
+        <div id="panel-bkk" class="owner-tab-panel hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-100 text-sky-800 uppercase tracking-wider">Bursa Kerja Khusus (BKK) SMK Mitra</span>
+                <span class="text-xs text-sky-600 font-bold flex items-center gap-1">
+                  <i data-lucide="briefcase" class="w-3.5 h-3.5"></i> Penyaluran Kerja Lulusan & Alumni
+                </span>
+              </div>
+              <h2 class="text-xl font-bold text-slate-900 font-heading">Penyaluran Kerja Siswa Lulus & Kemitraan DUDI</h2>
+              <p class="text-xs text-slate-500">Verifikasi kesiapan alumni sekolah Anda, berikan rekomendasi BKK resmi, dan kelola lowongan dari perusahaan mitra.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="openOwnerAddJobModal()" class="btn-primary text-xs py-2 px-3.5 bg-blue-600 hover:bg-blue-700 text-white">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                <span>Tambah Lowongan Mitra Sekolah</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- KPI BKK Cards -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <span class="text-[11px] text-slate-500 block mb-1">Alumni Sekolah Melamar</span>
+              <div id="owner-bkk-kpi-apps" class="text-xl font-black text-blue-600 font-heading">0</div>
+              <span class="text-[10px] text-slate-400 mt-1 block">Berkas masuk ke BKK</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <span class="text-[11px] text-slate-500 block mb-1">Lolos / Diterima Kerja</span>
+              <div id="owner-bkk-kpi-hired" class="text-xl font-black text-emerald-600 font-heading">0</div>
+              <span class="text-[10px] text-emerald-600 mt-1 block">Terserap di DUDI mitra</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <span class="text-[11px] text-slate-500 block mb-1">Lowongan Mitra Aktif</span>
+              <div id="owner-bkk-kpi-jobs" class="text-xl font-black text-slate-900 font-heading">0</div>
+              <span class="text-[10px] text-slate-400 mt-1 block">Terbuka untuk SMK Mitra</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <span class="text-[11px] text-slate-500 block mb-1">Perusahaan Mitra (MoU)</span>
+              <div id="owner-bkk-kpi-companies" class="text-xl font-black text-amber-600 font-heading">0</div>
+              <span class="text-[10px] text-slate-400 mt-1 block">Siap merekrut lulusan</span>
+            </div>
+          </div>
+
+          <!-- Sub-tab Navigation BKK -->
+          <div class="flex items-center gap-2 border-b border-slate-200 pb-2">
+            <button id="owner-bkk-subtab-btn-apps" onclick="switchOwnerBkkSubtab('apps')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white transition">
+              1. Lamaran Siswa & Alumni Sekolah Saya
+            </button>
+            <button id="owner-bkk-subtab-btn-jobs" onclick="switchOwnerBkkSubtab('jobs')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+              2. Daftar Lowongan Perusahaan Mitra
+            </button>
+          </div>
+
+          <!-- Sub-tab 1: Lamaran Alumni -->
+          <div id="owner-bkk-subtab-apps" class="space-y-4">
+            <div class="data-table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Kode Tiket & Tanggal</th>
+                    <th>Nama Siswa / Alumni & NISN</th>
+                    <th>Jurusan & Tahun Lulus</th>
+                    <th>Posisi & Perusahaan Mitra</th>
+                    <th>Portofolio Karya</th>
+                    <th>Status Seleksi BKK</th>
+                    <th class="text-right">Aksi BKK</th>
+                  </tr>
+                </thead>
+                <tbody id="owner-bkk-apps-tbody">
+                  <!-- Hydrated by owner-dashboard.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Sub-tab 2: Daftar Lowongan Mitra -->
+          <div id="owner-bkk-subtab-jobs" class="hidden space-y-4">
+            <div class="data-table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Posisi & Perusahaan Mitra</th>
+                    <th>Lokasi & Gaji</th>
+                    <th>Jurusan Sasaran</th>
+                    <th>Kuota / Pelamar</th>
+                    <th>Batas Daftar</th>
+                    <th class="text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="owner-bkk-jobs-tbody">
+                  <!-- Hydrated by owner-dashboard.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= PANEL 3: PROGRAM KEAHLIAN (CRUD) ================= -->
+        <div id="panel-program" class="owner-tab-panel hidden space-y-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-xl font-bold text-slate-900 font-heading">Program Keahlian & Konsentrasi</h2>
+              <p class="text-xs text-slate-500">Kelola daftar jurusan dan bengkel praktik sekolah</p>
+            </div>
+            <button onclick="openAddProgramModal()" class="btn-primary text-xs py-2 px-3.5">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Tambah Program</span>
+            </button>
+          </div>
+
+          <div id="owner-programs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Hydrated by JS -->
+          </div>
+        </div>
+
+        <!-- ================= PANEL 4: PRESTASI (CRUD) ================= -->
+        <div id="panel-prestasi" class="owner-tab-panel hidden space-y-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-xl font-bold text-slate-900 font-heading">Daftar Rekor Prestasi</h2>
+              <p class="text-xs text-slate-500">Dokumentasi medali dan kejuaraan resmi yang diraih siswa</p>
+            </div>
+            <button onclick="openAddAchievementModal()" class="btn-primary text-xs py-2 px-3.5">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Catat Prestasi Baru</span>
+            </button>
+          </div>
+
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Nama Kejuaraan / Prestasi</th>
+                  <th>Peraih / Tim</th>
+                  <th>Tingkat</th>
+                  <th>Tahun</th>
+                  <th class="text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="owner-achievements-tbody">
+                <!-- Hydrated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ================= PANEL 5: PROFIL SEKOLAH SETTINGS ================= -->
+        <div id="panel-profil" class="owner-tab-panel hidden space-y-5">
+          <div class="max-w-3xl bg-white p-7 rounded-2xl border border-slate-200 shadow-sm">
+            <h2 class="text-lg font-bold text-slate-900 mb-1">Pengaturan Profil Sekolah</h2>
+            <p class="text-xs text-slate-500 mb-6">Informasi ini ditampilkan di halaman profil institusi publik</p>
+
+            <form onsubmit="handleSaveProfileSettings(event)" class="space-y-4">
+              <div class="form-group">
+                <label class="form-label">Nama Sekolah Resmi</label>
+                <input type="text" id="set-school-name" class="form-control" readonly style="background: #F8FAFC;">
+                <span class="form-hint">Nama resmi terkunci sesuai verifikasi NPSN.</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="form-group">
+                  <label class="form-label">Nama Kepala Sekolah</label>
+                  <input type="text" id="set-principal-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Nomor Telepon Resmi</label>
+                  <input type="text" id="set-school-phone" class="form-control" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Email Kontak Resmi</label>
+                <input type="email" id="set-school-email" class="form-control" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Kutipan Sambutan Kepala Sekolah</label>
+                <textarea id="set-principal-quote" class="form-control" rows="2" required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Ringkasan Profil & Keunggulan</label>
+                <textarea id="set-school-bio" class="form-control" rows="3" required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Visi Sekolah</label>
+                <textarea id="set-school-vision" class="form-control" rows="2" required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Alamat Lengkap</label>
+                <textarea id="set-school-address" class="form-control" rows="2" required></textarea>
+              </div>
+
+              <div class="pt-3">
+                <button type="submit" class="btn-primary text-xs py-2.5 px-5">
+                  <i data-lucide="save" class="w-4 h-4"></i>
+                  <span>Simpan Perubahan Profil</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- ================= PANEL 6: WEBSITE MANDIRI SEKOLAH SETTINGS ================= -->
+        <div id="panel-website" class="owner-tab-panel hidden space-y-5">
+          <div class="max-w-3xl bg-white p-7 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="institutional-badge text-xs">Kedaulatan Digital Sekolah</span>
+                <span class="text-xs text-emerald-600 font-bold">Terhubung</span>
+              </div>
+              <h2 class="text-lg font-bold text-slate-900">Pengaturan Tautan Website Resmi Sekolah</h2>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                Platform Vokasi Indonesia menghormati kepemilikan aset digital masing-masing sekolah. Cantumkan tautan website resmi mandiri institusi Anda untuk diarahkan langsung dari etalase nasional.
+              </p>
+            </div>
+
+            <form onsubmit="handleSaveWebsiteSettings(event)" class="space-y-4">
+              <div class="form-group">
+                <label class="form-label">Alamat / Domain Website Resmi Sekolah</label>
+                <div class="relative">
+                  <input type="url" id="set-official-website" class="form-control pl-10" placeholder="https://smkanda.sch.id" required>
+                  <i data-lucide="globe" class="w-4 h-4 text-slate-400 absolute left-3 top-3.5"></i>
+                </div>
+                <span class="form-hint">Domain resmi sekolah berakhiran .sch.id atau domain institusional lainnya.</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Status Integrasi Website</label>
+                <select id="set-website-status" class="custom-select w-full">
+                  <option value="Tersedia & Terverifikasi">Tersedia & Terverifikasi</option>
+                  <option value="Dalam Pengembangan">Dalam Pengembangan</option>
+                  <option value="Belum Memiliki Website (Gunakan Profil Platform)">Belum Memiliki Website (Gunakan Profil Platform)</option>
+                </select>
+              </div>
+
+              <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed">
+                <strong class="font-bold block mb-1">Penegasan Prinsip Ombudsman RI:</strong>
+                Integrasi ini tidak memindahkan hak kepemilikan hosting atau domain sekolah ke platform pusat. Sekolah tetap memegang hak kendali penuh atas domain resminya.
+              </div>
+
+              <div class="pt-2">
+                <button type="submit" class="btn-primary text-xs py-2.5 px-5">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                  <span>Perbarui Tautan Website</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- ================= PANEL 7: STATISTIK & ANALITIK ================= -->
+        <div id="panel-analitik" class="owner-tab-panel hidden space-y-6">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900 font-heading">Statistik & Kinerja Publikasi</h2>
+            <p class="text-xs text-slate-500">Pemantauan metrik impresi publik dan minat kemitraan industri</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-8 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+              <h3 class="text-sm font-bold text-slate-900 mb-3">Impresi Kunjungan Portofolio per Minggu</h3>
+              <div class="h-64">
+                <canvas id="chart-analytics-views"></canvas>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+              <h3 class="text-sm font-bold text-slate-900 mb-3">Distribusi Karya per Jurusan</h3>
+              <div class="h-64 flex items-center justify-center">
+                <canvas id="chart-analytics-categories"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ================= PROJECT CREATE/EDIT MODAL ================= -->
+  <div id="project-modal" class="modal-backdrop">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 id="project-modal-title" class="text-base font-bold text-slate-900 font-heading">Tambah Karya Siswa</h3>
+        <button onclick="closeProjectModal()" class="p-1 text-slate-400 hover:text-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="project-form" onsubmit="handleSaveProject(event)">
+        <div class="modal-body space-y-4">
+          
+          <div class="form-group">
+            <label class="form-label">Judul Karya / Inovasi Proyek</label>
+            <input type="text" id="form-proj-title" class="form-control" placeholder="Contoh: Sensor Jaringan Monitoring Udara" required>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="form-group">
+              <label class="form-label">Kategori</label>
+              <select id="form-proj-category" class="custom-select w-full" required>
+                <option value="Teknologi & Rekayasa">Teknologi & Rekayasa</option>
+                <option value="Teknologi Informasi & AI">Teknologi Informasi & AI</option>
+                <option value="Otomotif & Mobilitas Listrik">Otomotif & Kendaraan Listrik</option>
+                <option value="Pertanian & Agroteknologi">Pertanian & Agroteknologi</option>
+                <option value="Desain Komunikasi Visual">Desain Komunikasi Visual</option>
+                <option value="Animasi & Multimedia">Animasi & Multimedia</option>
+                <option value="Kuliner & Food Technology">Kuliner & Food Technology</option>
+                <option value="Kesehatan & Rekayasa Medis">Kesehatan & Rekayasa Medis</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Tahun Pembuatan</label>
+              <input type="number" id="form-proj-year" class="form-control" value="2026" min="2020" max="2030" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Status Publikasi</label>
+              <select id="form-proj-status" class="custom-select w-full">
+                <option value="published">Publikasikan Langsung</option>
+                <option value="review">Ajukan ke Showcase Nasional</option>
+                <option value="draft">Simpan Sebagai Draft</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="form-group">
+              <label class="form-label">Nama Siswa / Tim Pengembang</label>
+              <input type="text" id="form-proj-team" class="form-control" placeholder="Contoh: Tim Inovasi (Ahmad, Siti, Budi)" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Guru Pembimbing</label>
+              <input type="text" id="form-proj-mentor" class="form-control" placeholder="Contoh: Budi Santosa, S.T.">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Tingkat Kesiapan Teknologi (TRL)</label>
+            <input type="text" id="form-proj-trl" class="form-control" value="TRL 7 - Uji Coba Lapangan di Lingkungan Riil" required>
+          </div>
+
+          <!-- Cover Image Upload with FileReader preview -->
+          <div class="form-group">
+            <label class="form-label">Foto Utama Proyek</label>
+            <div class="flex items-center gap-4">
+              <img id="preview-upload-cover" src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=800&auto=format&fit=crop&q=80" alt="Preview" class="w-20 h-20 rounded-xl object-cover border border-slate-200 shrink-0">
+              <div class="flex-1">
+                <input type="file" id="form-proj-image-file" accept="image/*" onchange="handleCoverImageUpload(this)" class="text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer">
+                <span class="form-hint block mt-1">Mendukung format JPG, PNG, WebP (maksimal 5MB). Pratinjau instan via browser FileReader.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Ringkasan Singkat (1-2 Kalimat)</label>
+            <textarea id="form-proj-desc" class="form-control" rows="2" placeholder="Jelaskan secara ringkas fungsi utama proyek..." required></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="form-group">
+              <label class="form-label">Permasalahan yang Ingin Diselesaikan</label>
+              <textarea id="form-proj-problem" class="form-control" rows="3" placeholder="Masalah nyata di masyarakat atau industri..." required></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Ide & Solusi Inovatif</label>
+              <textarea id="form-proj-solution" class="form-control" rows="3" placeholder="Bagaimana karya ini memecahkan masalah tersebut..." required></textarea>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Teknologi, Alat & Komponen (Pisahkan dengan koma)</label>
+            <input type="text" id="form-proj-tech" class="form-control" placeholder="Contoh: ESP32, Python, Solenoid Valve, MQTT, InfluxDB" required>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="form-group">
+              <label class="form-label">Hasil Pengujian & Spesifikasi Teknis</label>
+              <textarea id="form-proj-results" class="form-control" rows="2" placeholder="Akurasi, kapasitas, atau daya tahan..."></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Dampak Sosial / Ekonomi</label>
+              <textarea id="form-proj-impact" class="form-control" rows="2" placeholder="Manfaat bagi warga atau efisiensi biaya..."></textarea>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" onclick="closeProjectModal()" class="btn-secondary text-xs py-2 px-4">Batal</button>
+          <button type="submit" class="btn-primary text-xs py-2 px-5">
+            <i data-lucide="check" class="w-4 h-4"></i>
+            <span>Simpan Data Karya</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL PROGRAM KEAHLIAN ================= -->
+  <div id="program-modal" class="modal-backdrop">
+    <div class="modal-container" style="max-width: 600px;">
+      <div class="modal-header">
+        <div>
+          <h3 id="program-modal-title" class="font-bold text-slate-900 text-lg">Tambah Program Keahlian</h3>
+          <p class="text-xs text-slate-500">Kelola kompetensi kejuruan resmi sekolah</p>
+        </div>
+        <button type="button" onclick="closeProgramModal()" class="p-1 text-slate-400 hover:text-slate-800 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="program-form" onsubmit="handleSaveProgram(event)">
+        <input type="hidden" id="form-prog-original-code" value="">
+        <div class="modal-body space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="form-group sm:col-span-1">
+              <label class="form-label">Kode Program</label>
+              <input type="text" id="form-prog-code" class="form-control" placeholder="Contoh: PPLG-01" required>
+            </div>
+            <div class="form-group sm:col-span-2">
+              <label class="form-label">Nama Program Keahlian</label>
+              <input type="text" id="form-prog-name" class="form-control" placeholder="Contoh: Pengembangan Perangkat Lunak" required>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="form-group">
+              <label class="form-label">Durasi Pendidikan</label>
+              <select id="form-prog-duration" class="custom-select w-full">
+                <option value="3 Tahun">3 Tahun</option>
+                <option value="4 Tahun">4 Tahun</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Kuota Daya Tampung Siswa</label>
+              <input type="number" id="form-prog-quota" class="form-control" value="72" min="10" max="500" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Deskripsi Ringkas Kompetensi</label>
+            <textarea id="form-prog-desc" class="form-control" rows="3" placeholder="Jelaskan fokus keahlian, teknologi yang dipelajari, dan prospek karier lulusan..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Fasilitas Praktik Unggulan (Pisahkan dengan koma)</label>
+            <input type="text" id="form-prog-facilities" class="form-control" placeholder="Contoh: Lab Komputer Terpadu, Bengkel IoT, Studio VR">
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" onclick="closeProgramModal()" class="btn-secondary text-xs py-2 px-4">Batal</button>
+          <button type="submit" class="btn-primary text-xs py-2 px-5">
+            <i data-lucide="check" class="w-4 h-4"></i>
+            <span>Simpan Program Keahlian</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL REKOR PRESTASI ================= -->
+  <div id="achievement-modal" class="modal-backdrop">
+    <div class="modal-container" style="max-width: 620px;">
+      <div class="modal-header">
+        <div>
+          <h3 id="achievement-modal-title" class="font-bold text-slate-900 text-lg">Tambah Rekor Prestasi Siswa</h3>
+          <p class="text-xs text-slate-500">Pencatatan rekor kompetensi dan kejuaraan resmi</p>
+        </div>
+        <button type="button" onclick="closeAchievementModal()" class="p-1 text-slate-400 hover:text-slate-800 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="achievement-form" onsubmit="handleSaveAchievement(event)">
+        <input type="hidden" id="form-ach-id" value="">
+        <div class="modal-body space-y-4">
+          <div class="form-group">
+            <label class="form-label">Judul Prestasi / Kejuaraan</label>
+            <input type="text" id="form-ach-title" class="form-control" placeholder="Contoh: Juara 1 LKS Nasional Bidang Cloud Computing" required>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="form-group">
+              <label class="form-label">Nama Siswa / Tim Peraih</label>
+              <input type="text" id="form-ach-recipient" class="form-control" placeholder="Contoh: Tim Inovasi (Ahmad & Budi)" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tingkat Prestasi</label>
+              <select id="form-ach-level" class="custom-select w-full">
+                <option value="Internasional">Tingkat Internasional</option>
+                <option value="Nasional" selected>Tingkat Nasional</option>
+                <option value="Provinsi">Tingkat Provinsi</option>
+                <option value="Kota/Kabupaten">Tingkat Kota / Kabupaten</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="form-group">
+              <label class="form-label">Medali / Predikat</label>
+              <input type="text" id="form-ach-medal" class="form-control" placeholder="Contoh: Medali Emas" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tahun Raihan</label>
+              <input type="number" id="form-ach-year" class="form-control" value="2026" min="2020" max="2030" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Kategori Bidang</label>
+              <input type="text" id="form-ach-category" class="form-control" value="Inovasi Rekayasa Vokasi" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Deskripsi Ringkas</label>
+            <textarea id="form-ach-desc" class="form-control" rows="3" placeholder="Ceritakan jalannya kompetensi, karya yang dilombakan, atau dampak raihan prestasi ini..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" onclick="closeAchievementModal()" class="btn-secondary text-xs py-2 px-4">Batal</button>
+          <button type="submit" class="btn-primary text-xs py-2 px-5">
+            <i data-lucide="check" class="w-4 h-4"></i>
+            <span>Simpan Data Prestasi</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL EDUCOMMERCE PRODUK (CRUD) ================= -->
+  <div id="modal-educommerce-product" class="modal-backdrop">
+    <div class="modal-container" style="max-width: 620px;">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-edu-prod-title" class="font-bold text-slate-900 text-lg">Tambah Produk TEFA Baru</h3>
+          <p class="text-xs text-slate-500">Mendaftarkan hasil karya siswa ke etalase toko mandiri jurusan</p>
+        </div>
+        <button type="button" onclick="closeAddEduProductModal()" class="p-1 text-slate-400 hover:text-slate-800 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="form-edu-product" onsubmit="handleSaveEduProduct(event)">
+        <input type="hidden" id="form-edu-prod-id" value="">
+        <div class="modal-body space-y-4 max-h-[75vh] overflow-y-auto text-xs">
+          <div class="form-group">
+            <label class="form-label font-bold">Nama Produk Karya Siswa</label>
+            <input type="text" id="form-edu-prod-name" class="form-control" placeholder="Contoh: Lampu Hias Meja Kayu Jati Grafir 3D Laser" required>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="form-group">
+              <label class="form-label font-bold">Toko Kategori Jurusan</label>
+              <select id="form-edu-prod-category" class="custom-select w-full" required>
+                <option value="Toko Boga">Toko Boga (Makanan / Olahan Pangan)</option>
+                <option value="Toko Busana">Toko Busana (Pakaian / Tekstil)</option>
+                <option value="Toko Kriya" selected>Toko Kriya (Kerajinan Kayu / Logam)</option>
+                <option value="Toko Rekayasa & IoT">Toko Rekayasa & IoT (Alat Teknologi)</option>
+                <option value="Toko Agribisnis">Toko Agribisnis (Hasil Pertanian / Bibit)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label font-bold">Harga Jual Resmi (Rp)</label>
+              <input type="number" id="form-edu-prod-price" class="form-control" placeholder="Contoh: 125000" min="1000" step="500" required>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="form-group">
+              <label class="form-label font-bold">Stok Awal</label>
+              <input type="number" id="form-edu-prod-stock" class="form-control" placeholder="Contoh: 20" min="0" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label font-bold">Satuan Produk</label>
+              <input type="text" id="form-edu-prod-unit" class="form-control" placeholder="Pcs / Box / Pouch / Unit" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label font-bold">Berat (Gram)</label>
+              <input type="number" id="form-edu-prod-weight" class="form-control" placeholder="Contoh: 500" min="10">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="form-group">
+              <label class="form-label font-bold">Nama Siswa / Kelompok Pembuat</label>
+              <input type="text" id="form-edu-prod-student" class="form-control" placeholder="Contoh: Bagas Aditya & Tim CNC" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label font-bold">Tingkat Kelas</label>
+              <input type="text" id="form-edu-prod-class" class="form-control" placeholder="Contoh: Kelas XII Pemesinan 1" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label font-bold">Foto Katalog Produk (URL)</label>
+            <input type="url" id="form-edu-prod-image" class="form-control" placeholder="https://images.unsplash.com/..." required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label font-bold">Deskripsi Produk & Kualitas PjBL</label>
+            <textarea id="form-edu-prod-desc" class="form-control" rows="3" placeholder="Tuliskan spesifikasi produk, keunggulan bahan, cara pemakaian, dan standar pengerjaan di bengkel sekolah..." required></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" onclick="closeAddEduProductModal()" class="btn-secondary text-xs py-2 px-4">Batal</button>
+          <button type="submit" class="btn-primary text-xs py-2 px-5 bg-emerald-600 hover:bg-emerald-700 text-white flex items-center gap-1.5">
+            <i data-lucide="check" class="w-4 h-4"></i>
+            <span>Simpan Produk ke Etalase</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL UPDATE STATUS PESANAN (LOGISTIK) ================= -->
+  <div id="modal-update-order-status" class="modal-backdrop">
+    <div class="modal-container" style="max-width: 500px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="font-bold text-slate-900 text-base">Pembaruan Status Penyerahan Barang</h3>
+          <p class="text-xs text-slate-500" id="update-order-meta-info"></p>
+        </div>
+        <button type="button" onclick="closeUpdateOrderStatusModal()" class="p-1 text-slate-400 hover:text-slate-800 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="form-update-order-status" onsubmit="handleSaveOrderStatus(event)">
+        <input type="hidden" id="update-order-id">
+        <div class="modal-body space-y-4 text-xs">
+          <div class="form-group">
+            <label class="form-label font-bold">Status Penyerahan & Logistik</label>
+            <select id="update-order-select-status" class="custom-select w-full">
+              <option value="Menunggu Pembayaran">Menunggu Pembayaran</option>
+              <option value="Diproses di Bengkel TEFA">Diproses di Bengkel TEFA</option>
+              <option value="Siap Diambil di Sekolah">Siap Diambil di Sekolah (Pick-up)</option>
+              <option value="Dikirim via Kurir">Dikirim via Kurir Lokal / Ekspedisi</option>
+              <option value="Selesai">Selesai (Barang Diterima Pembeli)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label font-bold">Catatan Penyerahan / Nomor Resi Kurir</label>
+            <textarea id="update-order-notes" class="form-control" rows="3" placeholder="Masukkan nomor resi ekspedisi atau nama penerima di bengkel sekolah..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" onclick="closeUpdateOrderStatusModal()" class="btn-secondary text-xs py-2 px-4">Batal</button>
+          <button type="submit" class="btn-primary text-xs py-2 px-5 bg-blue-600 hover:bg-blue-700 text-white">
+            <i data-lucide="check" class="w-4 h-4"></i>
+            <span>Simpan Status</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL PENILAIAN PRAKTIK GURU (PjBL / TEFA) ================= -->
+  <div id="modal-score-entrepreneurship" class="modal-backdrop">
+    <div class="modal-container" style="max-width: 540px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="font-bold text-slate-900 text-base">Input Nilai Praktik Kewirausahaan Siswa</h3>
+          <p class="text-xs text-slate-500" id="score-modal-student-name">Penilaian Objektif Berbasis Data Penjualan Riil</p>
+        </div>
+        <button type="button" onclick="closeScoreEntrepreneurshipModal()" class="p-1 text-slate-400 hover:text-slate-800 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="form-score-entrepreneurship" onsubmit="handleSaveTeacherScore(event)">
+        <input type="hidden" id="score-eval-id">
+        <input type="hidden" id="score-student-name">
+        <input type="hidden" id="score-student-class">
+        <input type="hidden" id="score-product-name">
+        <input type="hidden" id="score-store-category">
+        <input type="hidden" id="score-revenue">
+        <input type="hidden" id="score-sold">
+        <input type="hidden" id="score-visits">
+        <input type="hidden" id="score-conversion">
+
+        <div class="modal-body space-y-4 text-xs">
+          <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-1">
+            <div class="font-bold text-slate-900" id="score-summary-product"></div>
+            <div class="text-slate-600" id="score-summary-metrics"></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="form-group">
+              <label class="form-label font-bold">Predikat Kelulusan Praktik</label>
+              <select id="score-select-grade" class="custom-select w-full">
+                <option value="A (Sangat Kompeten)">A (Sangat Kompeten)</option>
+                <option value="B (Kompeten)">B (Kompeten)</option>
+                <option value="C (Cukup)">C (Cukup)</option>
+                <option value="D (Perlu Bimbingan)">D (Perlu Bimbingan)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label font-bold">Skor Nilai Angka (0 - 100)</label>
+              <input type="number" id="score-input-number" class="form-control font-mono font-bold" min="0" max="100" placeholder="Contoh: 95" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label font-bold">Catatan Evaluasi Guru Pembimbing</label>
+            <textarea id="score-teacher-notes" class="form-control" rows="3" placeholder="Tuliskan evaluasi atas pelayanan pelanggan, kerapian kemasan, dan inisiatif digital marketing siswa..." required></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" onclick="closeScoreEntrepreneurshipModal()" class="btn-secondary text-xs py-2 px-4">Batal</button>
+          <button type="submit" class="btn-primary text-xs py-2 px-5 bg-purple-600 hover:bg-purple-700 text-white flex items-center gap-1.5">
+            <i data-lucide="award" class="w-4 h-4"></i>
+            <span>Simpan Nilai Siswa</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL VERIFIKASI & STATUS LAMARAN BKK ================= -->
+  <div id="modal-bkk-application-status" class="modal-backdrop">
+    <div class="modal-container" style="max-width: 560px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="font-bold text-slate-900 text-lg">Rekomendasi & Status Seleksi BKK</h3>
+          <p id="bkk-modal-meta" class="text-xs text-slate-500">Validasi kesiapan kerja siswa & alumni sekolah</p>
+        </div>
+        <button type="button" onclick="closeBkkAppStatusModal()" class="p-1 text-slate-400 hover:text-slate-800 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="form-bkk-app-status" onsubmit="handleSaveBkkAppStatus(event)">
+        <input type="hidden" id="bkk-app-id">
+        <div class="modal-body space-y-4">
+          <div class="p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-xs space-y-1">
+            <div class="font-bold text-slate-900" id="bkk-app-student-summary"></div>
+            <div class="text-slate-600" id="bkk-app-job-summary"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label font-bold">Status Seleksi / Rekomendasi BKK</label>
+            <select id="bkk-app-select-status" class="custom-select w-full">
+              <option value="Menunggu Seleksi BKK">Menunggu Seleksi BKK</option>
+              <option value="Direkomendasikan BKK Sekolah">Direkomendasikan BKK Sekolah</option>
+              <option value="Panggilan Tes / Wawancara">Panggilan Tes / Wawancara</option>
+              <option value="Diterima Kerja">Diterima Kerja</option>
+              <option value="Belum Sesuai">Belum Sesuai</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label font-bold">Catatan Rekomendasi Kepala BKK / Guru BK</label>
+            <textarea id="bkk-app-note" class="form-control" rows="3" placeholder="Contoh: Siswa memiliki kompetensi CNC sangat baik, direkomendasikan penuh ke HRD PT Astra..." required></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" onclick="closeBkkAppStatusModal()" class="btn-secondary text-xs py-2 px-4">Batal</button>
+          <button type="submit" class="btn-primary text-xs py-2 px-5 bg-blue-600 hover:bg-blue-700 text-white">
+            <i data-lucide="check" class="w-4 h-4"></i>
+            <span>Simpan Rekomendasi & Status</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL TAMBAH LOWONGAN MITRA DUDI (OWNER BKK) ================= -->
+  <div id="modal-owner-add-job" class="modal-backdrop">
+    <div class="modal-container" style="max-width: 620px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="font-bold text-slate-900 text-lg">Publikasi Lowongan Perusahaan Mitra</h3>
+          <p class="text-xs text-slate-500">Tambahkan lowongan kerja resmi dari DUDI mitra khusus lulusan SMK</p>
+        </div>
+        <button type="button" onclick="closeOwnerAddJobModal()" class="p-1 text-slate-400 hover:text-slate-800 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="form-owner-add-job" onsubmit="handleSaveOwnerJob(event)">
+        <div class="modal-body space-y-4 max-h-[75vh] overflow-y-auto">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="form-group">
+              <label class="form-label font-bold">Nama Posisi / Jabatan</label>
+              <input type="text" id="owner-job-title" class="form-control" placeholder="Contoh: Teknisi Listrik Industri & PLC" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label font-bold">Perusahaan Mitra (DUDI)</label>
+              <input type="text" id="owner-job-company" class="form-control" placeholder="Contoh: PT Kubota Indonesia" required>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="form-group">
+              <label class="form-label font-bold">Kota Penempatan</label>
+              <input type="text" id="owner-job-location" class="form-control" placeholder="Contoh: Kota Semarang" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label font-bold">Provinsi</label>
+              <select id="owner-job-province" class="custom-select w-full">
+                <option value="Jawa Tengah">Jawa Tengah</option>
+                <option value="Jawa Barat">Jawa Barat</option>
+                <option value="Jawa Timur">Jawa Timur</option>
+                <option value="DKI Jakarta">DKI Jakarta</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="form-group">
+              <label class="form-label font-bold">Estimasi Gaji</label>
+              <input type="text" id="owner-job-salary" class="form-control" placeholder="Rp 4.200.000 - Rp 5.500.000" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label font-bold">Kuota (Orang)</label>
+              <input type="number" id="owner-job-quota" class="form-control" min="1" value="20" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label font-bold">Batas Pendaftaran</label>
+              <input type="text" id="owner-job-deadline" class="form-control" placeholder="15 Jan 2027" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label font-bold">Jurusan Sasaran (Pisahkan dengan koma)</label>
+            <input type="text" id="owner-job-majors" class="form-control" placeholder="Teknik Pemesinan, Teknik Mekatronika, Listrik" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label font-bold">Deskripsi & Persyaratan Singkat</label>
+            <textarea id="owner-job-desc" class="form-control" rows="3" placeholder="Jelaskan tugas utama dan syarat bagi lulusan SMK mitra..." required></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" onclick="closeOwnerAddJobModal()" class="btn-secondary text-xs py-2 px-4">Batal</button>
+          <button type="submit" class="btn-primary text-xs py-2 px-5 bg-blue-600 hover:bg-blue-700 text-white">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>Terbitkan Lowongan Mitra</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Core Scripts -->
+  <script src="../js/storage.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/owner-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karya Siswa — Ekosistem Digital SMK Nasional</title>
+  <meta name="description" content="Showcase karya nyata, prototipe rekayasa, otomasi cerdas, agritech, dan produk inovatif siswa sekolah menengah kejuruan Indonesia.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#070F1E',
+              900: '#0A192F',
+              800: '#162B4D',
+              700: '#1E3A5F',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & Lucide Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Core & Component Styles -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+  <!-- ================= TOP INSTITUTIONAL BAR ================= -->
+  <div class="bg-navy-950 text-slate-300 text-xs py-2 px-4 border-b border-navy-800/80">
+    <div class="site-container flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/30">
+          <i data-lucide="shield-check" class="w-3 h-3"></i>
+          Platform Resmi Vokasi Indonesia
+        </span>
+        <span class="hidden md:inline text-slate-400">Bukti Nyata Kompetensi Siswa & Hilirisasi Kemitraan Industri</span>
+      </div>
+      <div class="flex items-center gap-4 text-[11px]">
+        <a href="about.html" class="hover:text-white transition underline underline-offset-2">Pedoman Tata Kelola</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= STICKY NAVBAR ================= -->
+  <header id="main-navbar" class="glass-header sticky top-0 z-50 transition-all duration-300">
+    <div class="site-container">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Logo -->
+        <a href="../index.html" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-xl bg-navy-900 text-white flex items-center justify-center font-extrabold shadow-md group-hover:bg-blue-600 transition duration-300">
+            <i data-lucide="award" class="w-6 h-6 text-amber-400"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-heading font-black tracking-tight text-lg text-slate-900 group-hover:text-blue-600 transition">VOKASI</span>
+              <span class="font-heading font-light tracking-wider text-lg text-blue-600">INDONESIA</span>
+            </div>
+            <p class="text-[10px] text-slate-500 tracking-wider uppercase font-semibold">Ekosistem Digital SMK Nasional</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-slate-600">
+          <a href="../index.html" class="nav-link-item hover:text-blue-600 transition py-1">Beranda</a>
+          <a href="directory.html" class="nav-link-item hover:text-blue-600 transition py-1">Direktori Sekolah</a>
+          <a href="projects.html" class="nav-link-item hover:text-blue-600 transition py-1">Karya Siswa</a>
+          <a href="jobs.html" class="nav-link-item hover:text-blue-600 transition py-1 inline-flex items-center gap-1 text-blue-700 font-semibold">
+            <i data-lucide="briefcase" class="w-3.5 h-3.5 text-blue-600"></i> Lowongan Kerja
+          </a>
+          <a href="projects.html?mode=educommerce" class="nav-link-item hover:text-emerald-700 transition py-1 inline-flex items-center gap-1.5 text-emerald-700 font-semibold bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200/80">
+            <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-emerald-600"></i> EduCommerce TEFA
+          </a>
+          <a href="achievements.html" class="nav-link-item hover:text-blue-600 transition py-1">Prestasi</a>
+          <a href="about.html" class="nav-link-item hover:text-blue-600 transition py-1">Tentang</a>
+        </nav>
+
+        <!-- Right Action Buttons -->
+        <div class="flex items-center gap-3">
+          <div id="nav-user-slot" class="flex items-center">
+            <a href="login.html" class="btn-primary text-xs py-2 px-3.5 sm:text-sm">
+              <i data-lucide="log-in" class="w-4 h-4"></i>
+              <span>Login Sekolah</span>
+            </a>
+          </div>
+
+          <button id="mobile-menu-btn" class="lg:hidden p-2 text-slate-700 hover:text-blue-600 rounded-lg hover:bg-slate-100 transition" aria-label="Buka Menu Navigasi">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MOBILE DRAWER ================= -->
+  <div id="mobile-drawer" class="mobile-drawer">
+    <div class="mobile-drawer-content">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+        <span class="font-heading font-black text-slate-900">Vokasi Indonesia</span>
+        <button id="close-drawer-btn" class="p-1 text-slate-400 hover:text-slate-800" aria-label="Tutup Menu">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+      <div class="py-6 flex flex-col gap-2">
+        <a href="../index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          <i data-lucide="home" class="w-4 h-4"></i> Beranda
+        </a>
+        <a href="directory.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          <i data-lucide="school" class="w-4 h-4"></i> Direktori Sekolah
+        </a>
+        <a href="projects.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-blue-600 bg-blue-50">
+          <i data-lucide="lightbulb" class="w-4 h-4"></i> Karya Siswa
+        </a>
+        <a href="jobs.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-blue-700 bg-blue-50 border border-blue-200/60">
+          <i data-lucide="briefcase" class="w-4 h-4 text-blue-600"></i> Lowongan Kerja (BKK Alumni)
+        </a>
+        <a href="projects.html?mode=educommerce" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/60">
+          <i data-lucide="shopping-bag" class="w-4 h-4 text-emerald-600"></i> EduCommerce TEFA (Toko Siswa)
+        </a>
+        <a href="achievements.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          <i data-lucide="award" class="w-4 h-4"></i> Prestasi
+        </a>
+        <a href="about.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          <i data-lucide="file-text" class="w-4 h-4"></i> Tentang Program
+        </a>
+      </div>
+      <div class="mt-auto pt-6 border-t border-slate-200">
+        <a href="login.html" class="w-full btn-primary text-center justify-center text-sm">
+          Masuk ke Dashboard
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main class="flex-1 py-10 lg:py-14">
+    <div class="site-container">
+      
+      <!-- Page Header -->
+      <div class="max-w-3xl mb-6">
+        <div class="institutional-badge-gold mb-2">Showcase Portofolio Digital & EduCommerce Mandiri</div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          Etalase Karya, Inovasi & Produk Mandiri Siswa SMK
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
+          Temukan inovasi nyata yang dirancang dan dibangun oleh talenta muda vokasi Indonesia. Dukung hilirisasi produk Teaching Factory (TEFA) dan pesan langsung hasil karya siswa dari berbagai kejuruan.
+        </p>
+      </div>
+
+      <!-- Mode Switcher: Showcase Inovasi vs EduCommerce Mandiri SMK (Proposal EduCommerce) -->
+      <div class="flex flex-wrap items-center gap-2 p-1.5 bg-slate-200/80 rounded-2xl w-max mb-8">
+        <button id="mode-btn-showcase" onclick="switchProjectsMode('showcase')" class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-900 shadow-sm transition">
+          <i data-lucide="lightbulb" class="w-4 h-4 text-amber-500"></i>
+          <span>Showcase Inovasi & Riset</span>
+        </button>
+        <button id="mode-btn-educommerce" onclick="switchProjectsMode('educommerce')" class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+          <i data-lucide="shopping-bag" class="w-4 h-4 text-emerald-600"></i>
+          <span>EduCommerce TEFA (Siap Beli)</span>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Toko Siswa</span>
+        </button>
+      </div>
+
+      <!-- ================= VIEW 1: SHOWCASE INOVASI & RISET ================= -->
+      <div id="view-showcase" class="space-y-6">
+        <!-- Category Filter Pills Bar (Horizontal Scrollable) -->
+        <div class="mb-4 overflow-x-auto pb-2">
+          <div class="flex items-center gap-2 min-w-max">
+            <button class="category-filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-navy-900 text-white border border-navy-900 transition" data-category="all">
+              Semua Bidang (48.900+)
+            </button>
+            <button class="category-filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-slate-400 transition" data-category="Teknologi & Rekayasa">
+              Teknologi & Rekayasa
+            </button>
+            <button class="category-filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-slate-400 transition" data-category="Teknologi Informasi & AI">
+              TIK & AI Terapan
+            </button>
+            <button class="category-filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-slate-400 transition" data-category="Otomotif & Mobilitas Listrik">
+              Otomotif & Mini EV
+            </button>
+            <button class="category-filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-slate-400 transition" data-category="Pertanian & Agroteknologi">
+              Pertanian & Smart Farming
+            </button>
+            <button class="category-filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-slate-400 transition" data-category="Desain Komunikasi Visual">
+              Desain Komunikasi & Kemasan
+            </button>
+            <button class="category-filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-slate-400 transition" data-category="Animasi & Multimedia">
+              Animasi 3D & Media
+            </button>
+            <button class="category-filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-slate-400 transition" data-category="Kuliner & Food Technology">
+              Kuliner & Food Tech
+            </button>
+            <button class="category-filter-pill px-4 py-2 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-slate-400 transition" data-category="Kesehatan & Rekayasa Medis">
+              Kesehatan & Telemedis
+            </button>
+          </div>
+        </div>
+
+        <!-- Secondary Search Toolbar -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm mb-6 space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+            
+            <!-- Search box -->
+            <div class="md:col-span-6 search-box-wrapper">
+              <i data-lucide="search" class="w-4 h-4 search-box-icon"></i>
+              <input type="text" id="search-projects-input" class="search-box-input" placeholder="Cari judul karya, teknologi, tim siswa, atau masalah yang dipecahkan...">
+            </div>
+
+            <!-- School select -->
+            <div class="md:col-span-3">
+              <select id="filter-school" class="custom-select w-full">
+                <option value="all">Semua Asal Sekolah</option>
+                <!-- Hydrated dynamically -->
+              </select>
+            </div>
+
+            <!-- Year select -->
+            <div class="md:col-span-2">
+              <select id="filter-year" class="custom-select w-full">
+                <option value="all">Semua Tahun</option>
+                <option value="2026">Tahun 2026</option>
+                <option value="2025">Tahun 2025</option>
+                <option value="2024">Tahun 2024</option>
+              </select>
+            </div>
+
+            <!-- Reset button -->
+            <div class="md:col-span-1">
+              <button id="reset-projects-filter" class="w-full btn-secondary text-xs h-[42px] justify-center p-0" title="Reset Filter">
+                <i data-lucide="rotate-ccw" class="w-4 h-4 text-slate-600"></i>
+              </button>
+            </div>
+
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span id="projects-results-count" class="font-semibold text-slate-700">Memuat karya terdaftar...</span>
+            <span class="flex items-center gap-1.5 text-blue-600">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+              Terverifikasi Portofolio Resmi
+            </span>
+          </div>
+        </div>
+
+        <!-- Projects Grid (Hydrated by js/projects.js) -->
+        <div id="projects-grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Dynamic Cards -->
+        </div>
+      </div>
+
+      <!-- ================= VIEW 2: EDUCOMMERCE MANDIRI SMK (PROPOSAL BAB 3) ================= -->
+      <div id="view-educommerce" class="hidden space-y-6">
+        
+        <!-- EduCommerce Hero Info Card -->
+        <div class="p-6 rounded-2xl bg-gradient-to-r from-emerald-900 to-slate-900 text-white shadow-md flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 uppercase">Teaching Factory (TEFA) Market</span>
+              <span class="text-xs text-slate-300 font-semibold">• Project-Based Learning</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold font-heading">Pasar Mandiri Produk Vokasi Indonesia</h2>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Mewadahi karya nyata dan produk siswa dari berbagai kejuruan: Makanan (Boga), Busana, Kriya, dan Rekayasa IoT. Setiap transaksi menjadi bukti portofolio penjualan siswa dan mendukung kas mandiri sekolah.
+            </p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <a href="about.html#educommerce-proposal" class="btn-secondary text-xs py-2 px-3.5 bg-white/10 text-white border-white/20 hover:bg-white/20">
+              <i data-lucide="file-text" class="w-4 h-4"></i>
+              <span>Pelajari Proposal Kemitraan</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Multi-Toko Filter Pills (Proposal: Manajemen Multi-Toko Berdasarkan Kategori Jurusan) -->
+        <div class="flex items-center justify-between gap-4 flex-wrap bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="flex items-center gap-2 overflow-x-auto pb-1 max-w-full">
+            <button onclick="filterEduCommerceStore('all')" class="educommerce-store-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white" data-store="all">
+              Semua Toko Jurusan
+            </button>
+            <button onclick="filterEduCommerceStore('Toko Boga')" class="educommerce-store-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200" data-store="Toko Boga">
+              Toko Boga (Kuliner)
+            </button>
+            <button onclick="filterEduCommerceStore('Toko Busana')" class="educommerce-store-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200" data-store="Toko Busana">
+              Toko Busana (Fashion)
+            </button>
+            <button onclick="filterEduCommerceStore('Toko Kriya')" class="educommerce-store-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200" data-store="Toko Kriya">
+              Toko Kriya & Kerajinan
+            </button>
+            <button onclick="filterEduCommerceStore('Toko Rekayasa & IoT')" class="educommerce-store-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200" data-store="Toko Rekayasa & IoT">
+              Toko Rekayasa & IoT
+            </button>
+          </div>
+          <div class="text-xs text-slate-500 font-semibold" id="educommerce-products-count">
+            Memuat produk...
+          </div>
+        </div>
+
+        <!-- EduCommerce Products Grid -->
+        <div id="educommerce-grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Hydrated by js/projects.js -->
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+    </div>
+  </main>
+
+  <!-- ================= INSTITUTIONAL FOOTER ================= -->
+  <footer class="bg-slate-900 text-slate-400 text-xs py-10 border-t border-slate-800">
+    <div class="site-container flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>© 2026 Vokasi Indonesia — Ekosistem Digital SMK Nasional.</p>
+      <div class="flex items-center gap-4 text-slate-400">
+        <a href="about.html" class="hover:text-white transition">Tentang Inisiatif</a>
+        <a href="login.html" class="hover:text-white transition">Masuk ke Portal Sekolah</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/storage.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/projects.js"></script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bursa Kerja Alumni & Lowongan SMK Mitra — Vokasi Indonesia</title>
+  <meta name="description" content="Portal lowongan pekerjaan khusus siswa kelas XII dan alumni SMK yang bekerja sama dengan Vokasi Indonesia bersama perusahaan mitra industri (DUDI).">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#070F1E',
+              900: '#0A192F',
+              800: '#162B4D',
+              700: '#1E3A5F',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & Lucide Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Core & Component Styles -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+  <!-- ================= TOP INSTITUTIONAL BAR ================= -->
+  <div class="bg-navy-950 text-slate-300 text-xs py-2 px-4 border-b border-navy-800/80">
+    <div class="site-container flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/30">
+          <i data-lucide="shield-check" class="w-3 h-3"></i>
+          Platform Resmi Vokasi Indonesia
+        </span>
+        <span class="hidden md:inline text-slate-400">Penyaluran Lulusan SMK Mitra ke Dunia Usaha & Dunia Industri (DUDI) — Bebas Pungli</span>
+      </div>
+      <div class="flex items-center gap-4 text-[11px]">
+        <a href="about.html" class="hover:text-white transition underline underline-offset-2">Pedoman Tata Kelola</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= STICKY NAVBAR ================= -->
+  <header id="main-navbar" class="glass-header sticky top-0 z-50 transition-all duration-300">
+    <div class="site-container">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Logo -->
+        <a href="../index.html" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-xl bg-navy-900 text-white flex items-center justify-center font-extrabold shadow-md group-hover:bg-blue-600 transition duration-300">
+            <i data-lucide="award" class="w-6 h-6 text-amber-400"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-heading font-black tracking-tight text-lg text-slate-900 group-hover:text-blue-600 transition">VOKASI</span>
+              <span class="font-heading font-light tracking-wider text-lg text-blue-600">INDONESIA</span>
+            </div>
+            <p class="text-[10px] text-slate-500 tracking-wider uppercase font-semibold">Ekosistem Digital SMK Nasional</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-slate-600">
+          <a href="../index.html" class="nav-link-item hover:text-blue-600 transition py-1">Beranda</a>
+          <a href="directory.html" class="nav-link-item hover:text-blue-600 transition py-1">Direktori Sekolah</a>
+          <a href="projects.html" class="nav-link-item hover:text-blue-600 transition py-1">Karya Siswa</a>
+          <a href="jobs.html" class="nav-link-item hover:text-blue-600 transition py-1 text-blue-600 font-semibold inline-flex items-center gap-1">
+            <i data-lucide="briefcase" class="w-3.5 h-3.5 text-blue-600"></i> Lowongan Kerja
+          </a>
+          <a href="projects.html?mode=educommerce" class="nav-link-item hover:text-emerald-700 transition py-1 inline-flex items-center gap-1.5 text-emerald-700 font-semibold bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200/80">
+            <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-emerald-600"></i> EduCommerce TEFA
+          </a>
+          <a href="achievements.html" class="nav-link-item hover:text-blue-600 transition py-1">Prestasi</a>
+          <a href="about.html" class="nav-link-item hover:text-blue-600 transition py-1">Tentang</a>
+        </nav>
+
+        <!-- Right Action Buttons -->
+        <div class="flex items-center gap-3">
+          <div id="nav-user-slot" class="flex items-center">
+            <a href="login.html" class="btn-primary text-xs py-2 px-3.5 sm:text-sm">
+              <i data-lucide="log-in" class="w-4 h-4"></i>
+              <span>Login Sekolah</span>
+            </a>
+          </div>
+
+          <button id="mobile-menu-btn" class="lg:hidden p-2 text-slate-700 hover:text-blue-600 rounded-lg hover:bg-slate-100 transition" aria-label="Buka Menu Navigasi">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MOBILE DRAWER ================= -->
+  <div id="mobile-drawer" class="mobile-drawer">
+    <div class="mobile-drawer-content">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+        <span class="font-heading font-black text-slate-900">Vokasi Indonesia</span>
+        <button id="close-drawer-btn" class="p-1 text-slate-400 hover:text-slate-800" aria-label="Tutup Menu">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+      </div>
+      <div class="py-6 flex flex-col gap-2">
+        <a href="../index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          <i data-lucide="home" class="w-4 h-4"></i> Beranda
+        </a>
+        <a href="directory.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          <i data-lucide="school" class="w-4 h-4"></i> Direktori Sekolah
+        </a>
+        <a href="projects.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          <i data-lucide="lightbulb" class="w-4 h-4"></i> Karya Siswa
+        </a>
+        <a href="jobs.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-blue-600 bg-blue-50">
+          <i data-lucide="briefcase" class="w-4 h-4"></i> Lowongan Kerja (BKK Alumni)
+        </a>
+        <a href="projects.html?mode=educommerce" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/60">
+          <i data-lucide="shopping-bag" class="w-4 h-4 text-emerald-600"></i> EduCommerce TEFA (Toko Siswa)
+        </a>
+        <a href="achievements.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          <i data-lucide="award" class="w-4 h-4"></i> Prestasi
+        </a>
+        <a href="about.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          <i data-lucide="file-text" class="w-4 h-4"></i> Tentang Program
+        </a>
+      </div>
+      <div class="mt-auto pt-6 border-t border-slate-200">
+        <a href="login.html" class="w-full btn-primary text-center justify-center text-sm">
+          Masuk ke Dashboard
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PAGE HERO BANNER ================= -->
+  <section class="bg-navy-950 text-white py-12 lg:py-16 border-b border-navy-800 relative overflow-hidden">
+    <div class="absolute -right-24 -top-24 w-80 h-80 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute left-1/3 bottom-0 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="site-container relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30 text-xs font-semibold">
+              <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
+              Bursa Kerja Khusus (BKK) Nasional Terintegrasi
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-semibold">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+              Khusus Siswa & Alumni SMK Mitra
+            </span>
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            Portal Lowongan Kerja Lulusan <span class="text-amber-400">SMK Mitra</span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
+            Menjembatani siswa-siswi tingkat akhir dan lulusan dari SMK yang bekerja sama dengan kami untuk langsung terserap ke Perusahaan Mitra (DUDI) yang sedang membutuhkan tenaga kerja kompeten — transparan dan 100% bebas biaya penempatan.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#daftar-lowongan" class="btn-accent text-xs sm:text-sm py-2.5 px-4 shadow">
+              <i data-lucide="search" class="w-4 h-4"></i>
+              <span>Jelajahi Lowongan Mitra</span>
+            </a>
+            <button type="button" onclick="openTrackApplicationModal()" class="btn-secondary text-xs sm:text-sm py-2.5 px-4 bg-white/10 text-white border-white/25 hover:bg-white/20">
+              <i data-lucide="ticket" class="w-4 h-4 text-amber-400"></i>
+              <span>Cek Status Lamaran Saya</span>
+            </button>
+            <button type="button" onclick="openPartnerCompanyModal()" class="btn-secondary text-xs sm:text-sm py-2.5 px-4 bg-emerald-600/20 text-emerald-200 border-emerald-400/40 hover:bg-emerald-600/40">
+              <i data-lucide="building-2" class="w-4 h-4 text-emerald-300"></i>
+              <span>Perusahaan: Pasang Lowongan</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Career Stats Panel -->
+        <div class="lg:col-span-4 grid grid-cols-2 gap-3">
+          <div class="p-4 rounded-2xl bg-white/10 backdrop-blur border border-white/15">
+            <span class="text-[11px] text-slate-300 block">Lowongan Aktif</span>
+            <div id="jobs-kpi-active" class="text-2xl font-black text-white font-heading mt-1">0</div>
+            <span class="text-[10px] text-emerald-300 flex items-center gap-1 mt-1"><i data-lucide="check-circle" class="w-3 h-3"></i> Khusus SMK Mitra</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/10 backdrop-blur border border-white/15">
+            <span class="text-[11px] text-slate-300 block">Perusahaan Mitra</span>
+            <div id="jobs-kpi-companies" class="text-2xl font-black text-amber-400 font-heading mt-1">0</div>
+            <span class="text-[10px] text-slate-300 block mt-1">DUDI Terverifikasi MoU</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/10 backdrop-blur border border-white/15">
+            <span class="text-[11px] text-slate-300 block">Kebutuhan Kuota</span>
+            <div id="jobs-kpi-quota" class="text-2xl font-black text-blue-300 font-heading mt-1">0</div>
+            <span class="text-[10px] text-slate-300 block mt-1">Posisi Siap Penempatan</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/10 backdrop-blur border border-white/15">
+            <span class="text-[11px] text-slate-300 block">Pelamar Alumni</span>
+            <div id="jobs-kpi-apps" class="text-2xl font-black text-emerald-400 font-heading mt-1">0</div>
+            <span class="text-[10px] text-slate-300 block mt-1">Diproses via BKK</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PARTNER COMPANIES STRIP ================= -->
+  <section class="bg-white border-b border-slate-200/80 py-6">
+    <div class="site-container">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="text-[11px] font-bold text-blue-600 uppercase tracking-wider">Perusahaan Mitra Industri (DUDI)</span>
+          <h2 class="text-sm font-bold text-slate-900">Klik Perusahaan Mitra untuk Memfilter Lowongan Terkait</h2>
+        </div>
+        <button type="button" onclick="filterJobsByCompany('all')" class="text-xs font-semibold text-blue-600 hover:underline self-start sm:self-auto">
+          Tampilkan Semua Perusahaan →
+        </button>
+      </div>
+      <div id="partner-companies-strip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <!-- Hydrated by js/jobs.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN CONTENT: FILTER & JOB LIST ================= -->
+  <main id="daftar-lowongan" class="flex-1 py-10">
+    <div class="site-container space-y-8">
+
+      <!-- Search & Filter Controls -->
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-5 relative">
+            <input type="text" id="job-search-input" class="form-control pl-10" placeholder="Cari posisi, jurusan, atau nama perusahaan mitra...">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+          </div>
+
+          <div class="md:col-span-3">
+            <select id="job-major-filter" class="custom-select w-full">
+              <option value="all">Semua Jurusan / Keahlian</option>
+              <option value="Teknik Pemesinan">Teknik Pemesinan & CNC</option>
+              <option value="Teknik Mekatronika">Mekatronika & Otomasi</option>
+              <option value="RPL">RPL, TKJ & TIK</option>
+              <option value="Otomotif">Otomotif & Kendaraan Listrik</option>
+              <option value="Agribisnis">Agribisnis & Pangan</option>
+              <option value="Desain Komunikasi Visual">DKV, Animasi & Multimedia</option>
+              <option value="Tata Boga">Tata Boga & Hospitality</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-2">
+            <select id="job-province-filter" class="custom-select w-full">
+              <option value="all">Semua Wilayah</option>
+              <option value="Jawa Tengah">Jawa Tengah</option>
+              <option value="Jawa Barat">Jawa Barat</option>
+              <option value="Jawa Timur">Jawa Timur</option>
+              <option value="DKI Jakarta">DKI Jakarta</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-2 flex items-center gap-2">
+            <button type="button" id="reset-job-filters-btn" class="w-full btn-secondary text-xs py-2.5 justify-center">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
+          <div id="jobs-results-count" class="font-semibold text-slate-700">Memuat lowongan kerja...</div>
+          <div class="flex items-center gap-2 text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200/80 text-[11px] font-semibold">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+            <span>Verifikasi NPSN SMK Mitra saat pengiriman lamaran</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Job Cards Grid -->
+      <div id="jobs-grid-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Hydrated by js/jobs.js -->
+      </div>
+
+      <!-- ================= ALUR PENYALURAN & AJAKAN KEMITRAAN PERUSAHAAN ================= -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4">
+        <div class="lg:col-span-7 bg-white p-7 rounded-3xl border border-slate-200 shadow-sm space-y-5">
+          <div>
+            <span class="text-[11px] font-bold text-blue-600 uppercase tracking-wider">Mekanisme Penyaluran Kerja Alumni</span>
+            <h2 class="text-xl font-extrabold text-slate-900 mt-1">Bagaimana Siswa SMK Mitra Mendapatkan Pekerjaan?</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+              <span class="w-7 h-7 rounded-lg bg-blue-600 text-white text-xs font-bold flex items-center justify-center">1</span>
+              <h4 class="text-xs font-bold text-slate-900">Verifikasi Asal SMK Mitra</h4>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Siswa tingkat akhir atau lulusan memilih nama SMK mitra terverifikasi dan mengisi NISN serta jurusan.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+              <span class="w-7 h-7 rounded-lg bg-amber-500 text-white text-xs font-bold flex items-center justify-center">2</span>
+              <h4 class="text-xs font-bold text-slate-900">Rekomendasi BKK & Portofolio</h4>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Lampirkan karya nyata TEFA/PjBL di platform. BKK sekolah memvalidasi kesiapan kerja siswa.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+              <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white text-xs font-bold flex items-center justify-center">3</span>
+              <h4 class="text-xs font-bold text-slate-900">Seleksi HRD & Penempatan</h4>
+              <p class="text-[11px] text-slate-600 leading-relaxed">Perusahaan mitra memanggil peserta untuk tes kompetensi dan wawancara tanpa biaya sepeser pun.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 p-7 rounded-3xl bg-gradient-to-br from-navy-900 to-slate-900 text-white flex flex-col justify-between space-y-5 relative overflow-hidden">
+          <div class="absolute -right-10 -bottom-10 w-44 h-44 bg-emerald-500/20 rounded-full blur-2xl pointer-events-none"></div>
+          <div class="space-y-3 relative z-10">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[11px] font-semibold">
+              <i data-lucide="building-2" class="w-3.5 h-3.5"></i> Untuk Dunia Usaha & Industri (DUDI)
+            </span>
+            <h3 class="text-xl font-extrabold leading-snug">Perusahaan Anda Membutuhkan Tenaga Kerja Lulusan SMK?</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Bermitralah bersama Vokasi Indonesia untuk menjangkau ribuan lulusan SMK terlatih lengkap dengan portofolio karya nyata, rekam jejak PKL, dan rekomendasi langsung dari sekolah mitra.
+            </p>
+          </div>
+          <div class="relative z-10">
+            <button type="button" onclick="openPartnerCompanyModal()" class="w-full btn-accent py-2.5 justify-center text-xs sm:text-sm font-bold shadow">
+              <i data-lucide="handshake" class="w-4 h-4"></i>
+              <span>Ajukan Kemitraan & Pasang Lowongan</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ================= MODAL CEK STATUS LAMARAN BKK ================= -->
+  <div id="modal-track-application" class="modal-backdrop">
+    <div class="modal-container" style="max-width: 600px; border-radius: 1.25rem;">
+      <div class="modal-header">
+        <div>
+          <span class="text-[10px] font-bold text-blue-600 uppercase tracking-wider block">Pelacakan Rekrutmen Alumni</span>
+          <h3 class="font-bold text-slate-900 text-lg">Cek Status Lamaran Pekerjaan (BKK)</h3>
+        </div>
+        <button type="button" onclick="closeTrackApplicationModal()" class="p-1 text-slate-400 hover:text-slate-800 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="modal-body p-6 space-y-4">
+        <form onsubmit="handleTrackApplicationSearch(event)" class="flex gap-2">
+          <input type="text" id="track-query-input" class="form-control flex-1" placeholder="Masukkan Kode Tiket (cth: BKK-2026-841), NISN, atau Nama..." required>
+          <button type="submit" class="btn-primary text-xs px-4 shrink-0">
+            <i data-lucide="search" class="w-4 h-4"></i> Cari
+          </button>
+        </form>
+
+        <div id="track-results-container" class="space-y-3 max-h-[55vh] overflow-y-auto">
+          <!-- Default list of recent applications -->
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" onclick="closeTrackApplicationModal()" class="btn-secondary text-xs py-2 px-4">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= INSTITUTIONAL FOOTER ================= -->
+  <footer class="bg-slate-900 text-slate-400 text-xs py-10 border-t border-slate-800">
+    <div class="site-container flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>© 2026 Vokasi Indonesia — Ekosistem Digital SMK Nasional & Bursa Kerja Alumni Mitra.</p>
+      <div class="flex items-center gap-4 text-slate-400">
+        <a href="directory.html" class="hover:text-white transition">Direktori Sekolah</a>
+        <a href="about.html" class="hover:text-white transition">Pedoman Tata Kelola</a>
+        <a href="login.html" class="hover:text-white transition">Portal Sekolah</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Core Scripts -->
+  <script src="../js/storage.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/jobs.js"></script>
+</body>
+</html>

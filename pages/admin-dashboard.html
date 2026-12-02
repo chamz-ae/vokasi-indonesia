@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Administrator Nasional — Vokasi Indonesia</title>
+  <meta name="description" content="Pusat tata kelola, verifikasi sekolah, moderasi publikasi karya, dan audit pengawasan standar pelayanan publik pendidikan vokasi.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#070F1E',
+              900: '#0A192F',
+              800: '#162B4D',
+              700: '#1E3A5F',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts, Lucide Icons & Chart.js -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Custom Core & Component Styles -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased flex flex-col min-h-screen">
+
+  <div class="flex h-screen overflow-hidden">
+    
+    <!-- ================= ADMIN SIDEBAR ================= -->
+    <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-slate-900 text-slate-300 flex flex-col border-r border-slate-800 transition-transform duration-300 -translate-x-full lg:translate-x-0 lg:static shrink-0">
+      
+      <!-- Brand & Admin Insignia -->
+      <div class="p-5 border-b border-slate-800">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center font-bold shadow-md shrink-0">
+            <i data-lucide="shield" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="font-heading font-black text-sm text-white block">VOKASI INDONESIA</span>
+            <span class="text-[10px] text-amber-400 font-semibold tracking-wider uppercase">Pengawasan Nasional</span>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-slate-800/80 border border-slate-700/80">
+          <span class="text-[10px] font-bold text-amber-400 block uppercase tracking-wider mb-0.5">Otoritas Pengawas:</span>
+          <span class="text-xs font-bold text-white block leading-tight">Ombudsman RI & Fasilitasi Vokasi</span>
+        </div>
+      </div>
+
+      <!-- Navigation Menu -->
+      <nav class="flex-1 p-4 space-y-1.5 overflow-y-auto text-xs font-medium">
+        <a href="#overview" class="admin-nav-item active flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-amber-600 text-white transition" data-tab="overview">
+          <i data-lucide="layout-grid" class="w-4 h-4"></i>
+          <span>Overview Nasional</span>
+        </a>
+
+        <a href="#pengaduan" class="admin-nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition" data-tab="pengaduan">
+          <div class="flex items-center gap-3">
+            <i data-lucide="alert-octagon" class="w-4 h-4 text-rose-400"></i>
+            <span>Pengaduan Maladministrasi</span>
+          </div>
+          <span id="badge-complaints-count" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-400 border border-rose-500/40">3</span>
+        </a>
+
+        <a href="#moderasi" class="admin-nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition" data-tab="moderasi">
+          <div class="flex items-center gap-3">
+            <i data-lucide="inbox" class="w-4 h-4 text-amber-400"></i>
+            <span>Moderasi Publikasi</span>
+          </div>
+          <span id="badge-moderation-count" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/40">2</span>
+        </a>
+
+        <a href="#sekolah" class="admin-nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition" data-tab="sekolah">
+          <i data-lucide="school" class="w-4 h-4 text-blue-400"></i>
+          <span>Database & Verifikasi Sekolah</span>
+        </a>
+
+        <a href="#lowongan" class="admin-nav-item flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition" data-tab="lowongan">
+          <div class="flex items-center gap-3">
+            <i data-lucide="briefcase" class="w-4 h-4 text-sky-400"></i>
+            <span>Bursa Kerja & Mitra DUDI</span>
+          </div>
+          <span id="badge-jobs-count" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/20 text-sky-400 border border-sky-500/40">7</span>
+        </a>
+
+        <a href="#kepatuhan" class="admin-nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition" data-tab="kepatuhan">
+          <i data-lucide="clipboard-check" class="w-4 h-4 text-emerald-400"></i>
+          <span>Standar Kepatuhan Pelayanan</span>
+        </a>
+
+        <a href="#rekomendasi" class="admin-nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition" data-tab="rekomendasi">
+          <i data-lucide="file-text" class="w-4 h-4 text-indigo-400"></i>
+          <span>Rekomendasi Kebijakan</span>
+        </a>
+
+        <a href="#audit" class="admin-nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition" data-tab="audit">
+          <i data-lucide="file-check-2" class="w-4 h-4 text-cyan-400"></i>
+          <span>Log Audit Ombudsman</span>
+        </a>
+
+        <a href="#pengguna" class="admin-nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition" data-tab="pengguna">
+          <i data-lucide="users" class="w-4 h-4 text-violet-400"></i>
+          <span>Tim Pengawas & Verifikator</span>
+        </a>
+
+        <a href="#analitik" class="admin-nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition" data-tab="analitik">
+          <i data-lucide="pie-chart" class="w-4 h-4 text-orange-400"></i>
+          <span>Analitik Sebaran & Kinerja</span>
+        </a>
+
+        <div class="pt-4 mt-4 border-t border-slate-800">
+          <a href="../index.html" class="flex items-center gap-3 px-3.5 py-2 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition">
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            <span>Lihat Portal Publik</span>
+          </a>
+          <a href="#" class="admin-nav-item flex items-center gap-3 px-3.5 py-2 rounded-xl text-rose-400 hover:bg-rose-950/30 transition" data-tab="logout">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            <span>Keluar Sesi</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="p-4 border-t border-slate-800 text-[11px] text-slate-500 text-center">
+        <span>Vokasi Indonesia • Admin</span>
+      </div>
+
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <div class="flex-1 flex flex-col min-w-0 overflow-y-auto">
+      
+      <!-- Topbar Header -->
+      <header class="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between sticky top-0 z-30">
+        <div class="flex items-center gap-3">
+          <button id="toggle-admin-sidebar" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 uppercase tracking-wider">Super Administrator</span>
+              <h1 class="text-base sm:text-lg font-bold text-slate-900 font-heading">Pusat Pengawasan & Tata Kelola Nasional</h1>
+            </div>
+            <p class="text-xs text-slate-500 hidden sm:block">Pengendalian transparansi informasi publik dan kurasi karya siswa SMK Indonesia</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2 pl-3">
+            <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-xs">
+              <i data-lucide="shield" class="w-4 h-4"></i>
+            </div>
+            <div class="hidden md:block text-left text-xs">
+              <span id="admin-user-name" class="font-bold text-slate-800 block">Dr. Pratama Yudha</span>
+              <span class="text-[10px] text-slate-400">Tim Tata Kelola Ombudsman & Kemendikbud</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Container -->
+      <div class="p-6 max-w-7xl w-full mx-auto space-y-6">
+
+        <!-- ================= PANEL 1: OVERVIEW NASIONAL ================= -->
+        <div id="admin-panel-overview" class="admin-tab-panel space-y-6">
+          
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <div class="text-slate-500 text-xs font-medium mb-1">Sekolah Terdaftar</div>
+              <div id="admin-kpi-schools" class="text-2xl font-bold text-slate-900 font-heading">14.320+</div>
+              <div class="text-[11px] text-slate-500 mt-2 flex items-center gap-1">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-blue-600"></i> Tersebar di 38 Provinsi
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <div class="text-slate-500 text-xs font-medium mb-1">Aduan Maladministrasi</div>
+              <div id="admin-kpi-complaints" class="text-2xl font-bold text-rose-600 font-heading">3</div>
+              <div class="text-[11px] text-rose-600 mt-2 flex items-center gap-1">
+                <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> Perlu Tindak Lanjut
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <div class="text-slate-500 text-xs font-medium mb-1">Menunggu Moderasi</div>
+              <div id="admin-kpi-pending" class="text-2xl font-bold text-amber-600 font-heading">2</div>
+              <div class="text-[11px] text-amber-600 mt-2 flex items-center gap-1">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i> Berkas Perlu Ditinjau
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <div class="text-slate-500 text-xs font-medium mb-1">Indeks Kepatuhan Layanan</div>
+              <div id="admin-kpi-compliance" class="text-2xl font-bold text-emerald-600 font-heading">90.6%</div>
+              <div class="text-[11px] text-emerald-600 mt-2 flex items-center gap-1">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Zona Hijau (Tinggi)
+              </div>
+            </div>
+          </div>
+
+          <!-- Sebaran Chart & Pending Quick Review -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="text-sm font-bold text-slate-900 font-heading">Distribusi Lembaga Vokasi per Wilayah</h3>
+                  <p class="text-xs text-slate-500">Pemerataan pendaftaran sekolah di seluruh Indonesia</p>
+                </div>
+                <span class="institutional-badge-gold text-[10px]">Data Simulasi</span>
+              </div>
+              <div class="h-64">
+                <canvas id="admin-overview-chart"></canvas>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="text-sm font-bold text-slate-900 font-heading">Antrean Moderasi Publikasi</h3>
+                  <button onclick="renderActiveAdminTab('moderasi')" class="text-xs font-bold text-amber-600 hover:text-amber-700">
+                    Buka Kotak Masuk →
+                  </button>
+                </div>
+                <div class="data-table-container border-0 rounded-none">
+                  <table class="data-table">
+                    <tbody id="admin-overview-pending-tbody">
+                      <!-- Hydrated by JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-900 text-white mt-4 space-y-1.5">
+                <span class="text-amber-400 font-bold text-xs uppercase tracking-wider block">Standar Ombudsman RI:</span>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  Menjamin bahwa publikasi karya siswa tidak memuat ujaran kebencian, plagiarisme, maupun kebocoran data pribadi anak di bawah umur.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ombudsman EduCommerce & TEFA Transparency Supervision Banner (Proposal EduCommerce) -->
+          <div class="p-6 rounded-2xl bg-gradient-to-r from-slate-900 to-emerald-950 border border-emerald-500/30 text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 uppercase">Pengawasan Tata Kelola TEFA</span>
+                <span class="text-xs text-amber-400 font-semibold">• EduCommerce Mandiri SMK</span>
+              </div>
+              <h3 class="text-base font-bold text-white font-heading">Transparansi Perputaran Kas & Perlindungan Hak Royalti Siswa</h3>
+              <p class="text-xs text-slate-300 max-w-2xl leading-relaxed">
+                Memonitor perputaran ekonomi mikro Teaching Factory (Boga, Busana, Kriya, Rekayasa) di 14.320+ SMK guna memastikan bagi hasil siswa transparan dan bebas dari pungutan liar (Pasal 8 UU No. 37/2008).
+              </p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <div class="text-right">
+                <span class="text-[10px] text-slate-400 uppercase font-semibold block">Omzet TEFA Terpantau:</span>
+                <span class="text-xl font-black text-emerald-400 font-mono">Rp 842,5 Juta+</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ================= PANEL PENGADUAN & MALADMINISTRASI ================= -->
+        <div id="admin-panel-pengaduan" class="admin-tab-panel hidden space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800 uppercase tracking-wider">Kanal Pengawasan Pelayanan Publik</span>
+                <span class="text-xs text-rose-600 font-bold flex items-center gap-1">
+                  <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i> Ombudsman & SP4N-Lapor
+                </span>
+              </div>
+              <h2 class="text-xl font-bold text-slate-900 font-heading">Layanan Pengaduan & Maladministrasi Vokasi</h2>
+              <p class="text-xs text-slate-500">Menerima, memverifikasi, dan menindaklanjuti laporan pungli, penahanan ijazah, sarpras mangkrak, dan ketertutupan info.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="openAddComplaintModal()" class="btn-primary text-xs py-2 px-3.5 bg-rose-600 hover:bg-rose-700 text-white">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                <span>Catat Pengaduan Baru</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Summary Badges -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-sm">
+              <span class="text-[11px] text-slate-500 block">Total Pengaduan</span>
+              <span id="stat-complaints-total" class="text-xl font-bold text-slate-900">3 Kasus</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200">
+              <span class="text-[11px] text-rose-700 block">Aduan Baru Masuk</span>
+              <span id="stat-complaints-new" class="text-xl font-bold text-rose-700">1</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+              <span class="text-[11px] text-amber-700 block">Dalam Investigasi</span>
+              <span id="stat-complaints-investigating" class="text-xl font-bold text-amber-700">1</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+              <span class="text-[11px] text-emerald-700 block">Selesai / Teratasi</span>
+              <span id="stat-complaints-resolved" class="text-xl font-bold text-emerald-700">1</span>
+            </div>
+          </div>
+
+          <!-- Filter & Search Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <div class="flex items-center gap-2">
+              <button onclick="filterComplaints('all')" class="complaint-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white" data-filter="all">Semua</button>
+              <button onclick="filterComplaints('baru')" class="complaint-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200" data-filter="baru">Baru</button>
+              <button onclick="filterComplaints('investigasi')" class="complaint-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200" data-filter="investigasi">Investigasi</button>
+              <button onclick="filterComplaints('selesai')" class="complaint-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200" data-filter="selesai">Selesai</button>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-slate-500">
+              <i data-lucide="info" class="w-4 h-4 text-amber-500"></i>
+              <span>Tindak lanjut pengaduan dilindungi kerahasiaan pelapor sesuai UU No. 37/2008.</span>
+            </div>
+          </div>
+
+          <!-- Table of Complaints -->
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>No. Tiket & Tanggal</th>
+                  <th>Pelapor</th>
+                  <th>Sekolah Terlapor</th>
+                  <th>Pokok Masalah</th>
+                  <th>Prioritas</th>
+                  <th>Status</th>
+                  <th class="text-right">Aksi Ombudsman</th>
+                </tr>
+              </thead>
+              <tbody id="admin-complaints-table-tbody">
+                <!-- Hydrated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ================= PANEL 2: MODERASI PUBLIKASI (APPROVE/REJECT) ================= -->
+        <div id="admin-panel-moderasi" class="admin-tab-panel hidden space-y-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-xl font-bold text-slate-900 font-heading">Kotak Masuk Moderasi Karya Siswa</h2>
+              <p class="text-xs text-slate-500">Tinjau kesesuaian dokumen, foto bukti teknis, dan setujui untuk tayang di Showcase Nasional</p>
+            </div>
+            <span class="text-xs bg-amber-100 text-amber-800 font-bold px-3 py-1 rounded-full">
+              Sistem Kurasi Dua Tingkat
+            </span>
+          </div>
+
+          <div id="admin-moderation-container" class="space-y-4">
+            <!-- Hydrated by admin-dashboard.js -->
+          </div>
+        </div>
+
+        <!-- ================= PANEL 3: DATABASE SEKOLAH ================= -->
+        <div id="admin-panel-sekolah" class="admin-tab-panel hidden space-y-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-xl font-bold text-slate-900 font-heading">Database & Verifikasi Sekolah Nasional</h2>
+              <p class="text-xs text-slate-500">Kelola status verifikasi NPSN dan integritas profil sekolah</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="openAddSchoolModal()" class="btn-primary text-xs py-2 px-3.5">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                <span>Tambah Sekolah Baru</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Nama Institusi</th>
+                  <th>Wilayah</th>
+                  <th>Status Verifikasi</th>
+                  <th>Akreditasi</th>
+                  <th>Domain Resmi Sekolah</th>
+                  <th class="text-right">Tindakan Pengawasan</th>
+                </tr>
+              </thead>
+              <tbody id="admin-schools-table-tbody">
+                <!-- Hydrated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ================= PANEL STANDAR KEPATUHAN ================= -->
+        <div id="admin-panel-kepatuhan" class="admin-tab-panel hidden space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 uppercase tracking-wider">Audit Standar Layanan Publik</span>
+                <span class="text-xs text-emerald-600 font-bold">UU No. 25/2009 & UU No. 37/2008</span>
+              </div>
+              <h2 class="text-xl font-bold text-slate-900 font-heading">Penilaian Standar Kepatuhan Pelayanan Sekolah Vokasi</h2>
+              <p class="text-xs text-slate-500">Memonitor pemenuhan maklumat layanan, transparansi BOS, sarana disabilitas, dan ketersediaan kanal aduan.</p>
+            </div>
+            <button onclick="openComplianceEvaluationModal()" class="btn-primary text-xs py-2 px-3.5 bg-emerald-600 hover:bg-emerald-700 text-white">
+              <i data-lucide="check-square" class="w-4 h-4"></i>
+              <span>Input Penilaian Kepatuhan</span>
+            </button>
+          </div>
+
+          <!-- Zone Indicators Card -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 shadow-sm">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold text-emerald-900 uppercase">Zona Hijau (Kepatuhan Tinggi)</span>
+                <span class="text-xs font-mono font-bold text-emerald-700">Skor 88 - 100</span>
+              </div>
+              <p class="text-xs text-emerald-800">Kepatuhan sangat baik terhadap standar pelayanan publik terbuka.</p>
+              <div class="mt-2 text-2xl font-black text-emerald-900" id="stat-zone-green">2 Sekolah</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 shadow-sm">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold text-amber-900 uppercase">Zona Kuning (Kepatuhan Sedang)</span>
+                <span class="text-xs font-mono font-bold text-amber-700">Skor 54 - 87.9</span>
+              </div>
+              <p class="text-xs text-amber-800">Kepatuhan moderat, perlu perbaikan akses disabilitas & sarana aduan.</p>
+              <div class="mt-2 text-2xl font-black text-amber-900" id="stat-zone-yellow">1 Sekolah</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 shadow-sm">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold text-rose-900 uppercase">Zona Merah (Kepatuhan Rendah)</span>
+                <span class="text-xs font-mono font-bold text-rose-700">Skor 0 - 53.9</span>
+              </div>
+              <p class="text-xs text-rose-800">Tingkat kepatuhan rendah, rawan maladministrasi & pungutan liar.</p>
+              <div class="mt-2 text-2xl font-black text-rose-900" id="stat-zone-red">0 Sekolah</div>
+            </div>
+          </div>
+
+          <!-- Table of Compliance -->
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Institusi Sekolah</th>
+                  <th>Wilayah</th>
+                  <th>Skor & Zona Kepatuhan</th>
+                  <th>Catatan Evaluasi</th>
+                  <th>Tanggal Penilaian</th>
+                  <th class="text-right">Aksi Ombudsman</th>
+                </tr>
+              </thead>
+              <tbody id="admin-compliance-table-tbody">
+                <!-- Hydrated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ================= PANEL REKOMENDASI KEBIJAKAN ================= -->
+        <div id="admin-panel-rekomendasi" class="admin-tab-panel hidden space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-100 text-indigo-800 uppercase tracking-wider">Advokasi Regulasi Strategis</span>
+                <span class="text-xs text-indigo-600 font-bold">Pasal 8 UU No. 37/2008</span>
+              </div>
+              <h2 class="text-xl font-bold text-slate-900 font-heading">Pusat Rekomendasi Kebijakan Ombudsman RI</h2>
+              <p class="text-xs text-slate-500">Menerbitkan saran dan rekomendasi wajib bagi kementerian dan pemerintah daerah guna perbaikan tata kelola vokasi.</p>
+            </div>
+            <button onclick="openAddRecommendationModal()" class="btn-primary text-xs py-2 px-3.5 bg-indigo-600 hover:bg-indigo-700 text-white">
+              <i data-lucide="file-plus" class="w-4 h-4"></i>
+              <span>Terbitkan Rekomendasi Baru</span>
+            </button>
+          </div>
+
+          <div id="admin-recommendations-grid" class="grid grid-cols-1 gap-4">
+            <!-- Hydrated by JS -->
+          </div>
+        </div>
+        <!-- ================= PANEL 4: AUDIT LOG (JEJAK OMBUDSMAN) ================= -->
+        <div id="admin-panel-audit" class="admin-tab-panel hidden space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="institutional-badge text-xs">Transparansi Penyelenggaraan</span>
+                <span class="text-xs text-emerald-600 font-bold">Immutable Audit Trail</span>
+              </div>
+              <h2 class="text-xl font-bold text-slate-900 font-heading">Jejak Audit Pelayanan Publik (Audit Log)</h2>
+              <p class="text-xs text-slate-500">
+                Merekam setiap aktivitas persetujuan, penolakan karya, registrasi aduan, serta penilaian kepatuhan untuk menjamin akuntabilitas pengawasan.
+              </p>
+            </div>
+            <button onclick="openExportAuditModal()" class="btn-secondary text-xs py-2 px-3.5 flex items-center gap-1.5">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              <span>Cetak / Ekspor Laporan Audit</span>
+            </button>
+          </div>
+
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Waktu (WIB)</th>
+                  <th>Pelaksana</th>
+                  <th>Aktivitas Sistem</th>
+                  <th>Target Entitas</th>
+                  <th>Status</th>
+                  <th>Keterangan / Catatan Verifikator</th>
+                </tr>
+              </thead>
+              <tbody id="admin-audit-logs-tbody">
+                <!-- Hydrated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ================= PANEL TIM PENGAWAS & VERIFIKATOR ================= -->
+        <div id="admin-panel-pengguna" class="admin-tab-panel hidden space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-violet-100 text-violet-800 uppercase tracking-wider">Otoritas Pengawasan</span>
+                <span class="text-xs text-violet-600 font-bold">Manajemen Akun Terverifikasi</span>
+              </div>
+              <h2 class="text-xl font-bold text-slate-900 font-heading">Tim Pengawas & Verifikator Nasional</h2>
+              <p class="text-xs text-slate-500">Kelola daftar personel Ombudsman RI pusat/daerah dan tim verifikator kurasi mutu karya siswa.</p>
+            </div>
+            <button onclick="openAddVerifierModal()" class="btn-primary text-xs py-2 px-3.5 bg-violet-600 hover:bg-violet-700 text-white">
+              <i data-lucide="user-plus" class="w-4 h-4"></i>
+              <span>Tambah Pengawas Baru</span>
+            </button>
+          </div>
+
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Nama & NIP Pengawas</th>
+                  <th>Kantor Perwakilan</th>
+                  <th>Peran / Otoritas</th>
+                  <th>Kontak</th>
+                  <th>Status</th>
+                  <th class="text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="admin-verifiers-table-tbody">
+                <!-- Hydrated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ================= PANEL ANALITIK SEBARAN & KINERJA ================= -->
+        <div id="admin-panel-analitik" class="admin-tab-panel hidden space-y-6">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-orange-100 text-orange-800 uppercase tracking-wider">Agregasi Data Pengawasan</span>
+              <span class="text-xs text-orange-600 font-bold">Real-time Insights</span>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900 font-heading">Analitik Vokasi & Kinerja Pengawasan Terpadu</h2>
+            <p class="text-xs text-slate-500">Statistik sebaran karya inovasi siswa, pemetaan aduan maladministrasi, dan indeks kepatuhan nasional.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+              <h3 class="text-sm font-bold text-slate-900 mb-1">Komposisi Bidang Karya Terdaftar</h3>
+              <p class="text-xs text-slate-500 mb-4">Sebaran inovasi berdasarkan rumpun vokasi</p>
+              <div class="h-64 flex items-center justify-center">
+                <canvas id="chart-national-distribution"></canvas>
+              </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+              <h3 class="text-sm font-bold text-slate-900 mb-1">Kategori Pengaduan Maladministrasi</h3>
+              <p class="text-xs text-slate-500 mb-4">Klasifikasi permasalahan pelayanan publik yang dilaporkan</p>
+              <div class="h-64 flex items-center justify-center">
+                <canvas id="chart-complaint-categories"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900 mb-1">Sebaran Zona Kepatuhan Pelayanan Publik</h3>
+                <p class="text-xs text-slate-500">Persentase kepatuhan sekolah terhadap standar UU No. 25/2009</p>
+              </div>
+              <span class="institutional-badge-gold text-[10px]">Audit Semester II 2026</span>
+            </div>
+            <div class="h-60 flex items-center justify-center">
+              <canvas id="chart-compliance-zones"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= PANEL BURSA KERJA & MITRA DUDI (BKK NASIONAL) ================= -->
+        <div id="admin-panel-lowongan" class="admin-tab-panel hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-100 text-sky-800 uppercase tracking-wider">Pengawasan Penyaluran Kerja Lulusan SMK Mitra</span>
+                <span class="text-xs text-emerald-700 font-bold flex items-center gap-1">
+                  <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Bebas Pungli & Calo Rekrutmen
+                </span>
+              </div>
+              <h2 class="text-xl font-bold text-slate-900 font-heading">Bursa Kerja Khusus (BKK) & Kemitraan Perusahaan DUDI</h2>
+              <p class="text-xs text-slate-500">Kelola lowongan kerja khusus siswa/alumni SMK yang bekerja sama, verifikasi perusahaan mitra baru, dan pantau keterserapan lulusan.</p>
+            </div>
+            <button onclick="openAdminAddJobModal()" class="btn-primary text-xs py-2 px-3.5 bg-blue-600 hover:bg-blue-700 text-white shrink-0">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i>
+              <span>Tambah Lowongan Mitra</span>
+            </button>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <span class="text-[11px] text-slate-500 block">Lowongan Aktif</span>
+              <div id="admin-bkk-kpi-jobs" class="text-xl font-black text-blue-600 font-heading mt-1">0</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <span class="text-[11px] text-slate-500 block">Perusahaan Mitra Terverifikasi</span>
+              <div id="admin-bkk-kpi-companies" class="text-xl font-black text-slate-900 font-heading mt-1">0</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <span class="text-[11px] text-slate-500 block">Total Kuota Penempatan</span>
+              <div id="admin-bkk-kpi-quota" class="text-xl font-black text-amber-600 font-heading mt-1">0</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <span class="text-[11px] text-slate-500 block">Lamaran Alumni Masuk</span>
+              <div id="admin-bkk-kpi-apps" class="text-xl font-black text-emerald-600 font-heading mt-1">0</div>
+            </div>
+          </div>
+
+          <!-- Subtabs -->
+          <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-2">
+            <button id="admin-bkk-subbtn-jobs" onclick="switchAdminBkkSubtab('jobs')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white transition">
+              1. Manajemen Lowongan Kerja Mitra
+            </button>
+            <button id="admin-bkk-subbtn-reqs" onclick="switchAdminBkkSubtab('reqs')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+              2. Pengajuan Perusahaan Mitra Baru
+            </button>
+            <button id="admin-bkk-subbtn-apps" onclick="switchAdminBkkSubtab('apps')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+              3. Monitoring Lamaran Alumni Nasional
+            </button>
+          </div>
+
+          <!-- Subtab 1: Jobs CRUD -->
+          <div id="admin-bkk-subtab-jobs" class="space-y-4">
+            <div class="data-table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Posisi & Perusahaan</th>
+                    <th>Lokasi & Estimasi Gaji</th>
+                    <th>Jurusan Sasaran</th>
+                    <th>Kuota / Pelamar</th>
+                    <th>Status</th>
+                    <th class="text-right">Kelola</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-bkk-jobs-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Subtab 2: Company Partnership Requests -->
+          <div id="admin-bkk-subtab-reqs" class="hidden space-y-4">
+            <div class="data-table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Perusahaan & Sektor</th>
+                    <th>PIC / HRD & Kontak</th>
+                    <th>Jurusan Dibutuhkan & Kuota</th>
+                    <th>Status Verifikasi</th>
+                    <th class="text-right">Tindakan</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-bkk-reqs-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Subtab 3: National Applications Monitoring -->
+          <div id="admin-bkk-subtab-apps" class="hidden space-y-4">
+            <div class="data-table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Tiket & Tanggal</th>
+                    <th>Siswa / Alumni & Asal SMK Mitra</th>
+                    <th>Posisi & Perusahaan</th>
+                    <th>Status Seleksi</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-bkk-apps-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ================= MODAL TOLAK PENGAJUAN (ADMIN) ================= -->
+  <div id="moderation-reject-modal" class="modal-backdrop">
+    <div class="modal-container" style="max-width: 520px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="font-bold text-slate-900 text-lg">Tolak Pengajuan Karya</h3>
+          <p class="text-xs text-slate-500">Berikan catatan revisi dan verifikasi untuk sekolah pengusul</p>
+        </div>
+        <button type="button" onclick="closeRejectModal()" class="p-1 text-slate-400 hover:text-slate-800 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="moderation-reject-form" onsubmit="handleConfirmReject(event)">
+        <input type="hidden" id="reject-sub-id" value="">
+        <div class="modal-body space-y-4">
+          <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900">
+            <span class="font-bold block mb-1">Entitas yang Diverifikasi:</span>
+            <div id="reject-sub-info" class="font-semibold text-slate-800"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label font-bold text-slate-800">Alasan Penolakan / Catatan Perbaikan</label>
+            <textarea id="reject-sub-reason" class="form-control" rows="4" placeholder="Tuliskan catatan teknis atau kelengkapan berkas yang belum memenuhi standar..." required></textarea>
+            <span class="form-hint block mt-1">Catatan ini akan diteruskan ke dashboard owner sekolah pengusul dan dicatat di audit log.</span>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" onclick="closeRejectModal()" class="btn-secondary text-xs py-2 px-4">Batalkan</button>
+          <button type="submit" class="btn-primary text-xs py-2 px-5 bg-rose-600 hover:bg-rose-700 text-white">
+            <i data-lucide="x-circle" class="w-4 h-4"></i>
+            <span>Konfirmasi Penolakan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL TAMBAH SEKOLAH BARU (ADMIN) ================= -->
+  <div id="admin-school-modal" class="modal-backdrop">
+    <div class="modal-container" style="max-width: 600px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="font-bold text-slate-900 text-lg">Registrasi Sekolah Vokasi Baru</h3>
+          <p class="text-xs text-slate-500">Pendaftaran institusi ke dalam database nasional</p>
+        </div>
+        <button type="button" onclick="closeAddSchoolModal()" class="p-1 text-slate-400 hover:text-slate-800 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="admin-school-form" onsubmit="handleSaveSchool(event)">
+        <div class="modal-body space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="form-group sm:col-span-2">
+              <label class="form-label">Nama Sekolah Lengkap</label>
+              <input type="text" id="admin-form-school-name" class="form-control" placeholder="Contoh: SMK Negeri 2 Bandung" required>
+            </div>
+            <div class="form-group sm:col-span-1">
+              <label class="form-label">NPSN</label>
+              <input type="text" id="admin-form-school-npsn" class="form-control" placeholder="Contoh: 20219876" required>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="form-group">
+              <label class="form-label">Kota / Kabupaten</label>
+              <input type="text" id="admin-form-school-city" class="form-control" placeholder="Contoh: Bandung" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Provinsi</label>
+              <input type="text" id="admin-form-school-province" class="form-control" placeholder="Contoh: Jawa Barat" required>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="form-group">
+              <label class="form-label">Akreditasi</label>
+              <select id="admin-form-school-accreditation" class="custom-select w-full">
+                <option value="A (Unggul)">A (Unggul)</option>
+                <option value="B (Baik Sekali)">B (Baik Sekali)</option>
+                <option value="C (Baik)">C (Baik)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Kepala Sekolah</label>
+              <input type="text" id="admin-form-school-principal" class="form-control" placeholder="Nama Kepala Sekolah">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Website Resmi Mandiri</label>
+            <input type="url" id="admin-form-school-website" class="form-control" placeholder="https://smkn2bandung.sch.id">
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" onclick="closeAddSchoolModal()" class="btn-secondary text-xs py-2 px-4">Batal</button>
+          <button type="submit" class="btn-primary text-xs py-2 px-5">
+            <i data-lucide="check" class="w-4 h-4"></i>
+            <span>Daftarkan Sekolah</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL CATAT PENGADUAN BARU ================= -->
+  <div id="modal-add-complaint" class="modal-backdrop">
+    <div class="modal-container" style="max-width: 650px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="font-bold text-slate-900 text-lg">Catat Pengaduan Maladministrasi Baru</h3>
+          <p class="text-xs text-slate-500">Registrasi laporan masyarakat & wali murid ke sistem intake Ombudsman</p>
+        </div>
+        <button type="button" onclick="closeAddComplaintModal()" class="p-1 text-slate-400 hover:text-slate-800 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="form-add-complaint" onsubmit="handleSaveComplaint(event)">
+        <div class="modal-body space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="form-group">
+              <label class="form-label">Nomor Registrasi Laporan</label>
+              <input type="text" id="comp-ticket-no" class="form-control font-mono bg-slate-50" readonly>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tingkat Prioritas</label>
+              <select id="comp-priority" class="custom-select w-full">
+                <option value="Tinggi" selected>Prioritas Tinggi</option>
+                <option value="Kritis">Prioritas Kritis (Mendesak)</option>
+                <option value="Sedang">Prioritas Sedang</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="form-group">
+              <label class="form-label">Identitas Pelapor</label>
+              <input type="text" id="comp-complainant" class="form-control" placeholder="Contoh: Wali Murid Kelas X (atau Anonim)" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Nomor Kontak / Email</label>
+              <input type="text" id="comp-contact" class="form-control" placeholder="Contoh: 0812-xxxx-xxxx" required>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="form-group">
+              <label class="form-label">Sekolah Terlapor</label>
+              <select id="comp-school-select" class="custom-select w-full" required>
+                <!-- Hydrated dynamically -->
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Kategori Maladministrasi</label>
+              <select id="comp-category" class="custom-select w-full">
+                <option value="Pungutan Liar (Pungli)">Pungutan Liar (Pungli)</option>
+                <option value="Penahanan Ijazah">Penahanan Ijazah</option>
+                <option value="Sarana Praktik Rusak / Mangkrak">Sarana Praktik Rusak / Mangkrak</option>
+                <option value="Diskriminasi Fasilitas">Diskriminasi Fasilitas</option>
+                <option value="Ketertutupan Informasi Publik">Ketertutupan Informasi Publik</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Pokok Aduan / Judul Laporan</label>
+            <input type="text" id="comp-title" class="form-control" placeholder="Contoh: Pungutan Biaya Uji Kompetensi Tanpa Dasar Hukum" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Uraian Kronologi / Bukti Temuan</label>
+            <textarea id="comp-desc" class="form-control" rows="3" placeholder="Jelaskan secara runtut kronologi kejadian, nominal, dan pihak yang terlibat..." required></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" onclick="closeAddComplaintModal()" class="btn-secondary text-xs py-2 px-4">Batal</button>
+          <button type="submit" class="btn-primary text-xs py-2 px-5 bg-rose-600 hover:bg-rose-700 text-white">
+            <i data-lucide="shield-alert" class="w-4 h-4"></i>
+            <span>Daftarkan Pengaduan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL TINDAK LANJUT PENGADUAN ================= -->
+  <div id="modal-followup-complaint" class="modal-backdrop">
+    <div class="modal-container" style="max-width: 600px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="font-bold text-slate-900 text-lg">Tindak Lanjut & Investigasi Ombudsman</h3>
+          <p class="text-xs text-slate-500">Pembaruan status penanganan dan penetapan rekomendasi tindakan</p>
+        </div>
+        <button type="button" onclick="closeFollowupComplaintModal()" class="p-1 text-slate-400 hover:text-slate-800 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="form-followup-complaint" onsubmit="handleSaveFollowupComplaint(event)">
+        <input type="hidden" id="followup-comp-id">
+        <div class="modal-body space-y-4">
+          <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs space-y-1">
+            <div class="font-bold text-slate-900" id="followup-comp-title"></div>
+            <div class="text-slate-600" id="followup-comp-meta"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Status Penanganan Aduan</label>
+            <select id="followup-comp-status" class="custom-select w-full">
+              <option value="baru">Baru Masuk (Verifikasi Dokumen)</option>
+              <option value="investigasi">Dalam Investigasi / Klarifikasi Lapangan</option>
+              <option value="selesai">Selesai Ditangani / Masalah Teratasi</option>
+              <option value="ditolak">Ditolak (Bukan Wewenang Ombudsman)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Catatan Temuan Lapangan Ombudsman</label>
+            <textarea id="followup-comp-findings" class="form-control" rows="3" placeholder="Hasil pemanggilan sekolah, audit dokumen, atau wawancara saksi..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Instruksi & Rekomendasi Tindakan</label>
+            <textarea id="followup-comp-recommendation" class="form-control" rows="2" placeholder="Langkah korektif yang wajib dipenuhi oleh pihak terlapor..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" onclick="closeFollowupComplaintModal()" class="btn-secondary text-xs py-2 px-4">Batal</button>
+          <button type="submit" class="btn-primary text-xs py-2 px-5 bg-amber-600 hover:bg-amber-700 text-white">
+            <i data-lucide="check" class="w-4 h-4"></i>
+            <span>Simpan Hasil Tindak Lanjut</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL DETAIL PENGADUAN ================= -->
+  <div id="modal-detail-complaint" class="modal-backdrop">
+    <div class="modal-container" style="max-width: 620px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="font-bold text-slate-900 text-lg">Lembar Pengawasan Aduan</h3>
+          <p class="text-xs text-slate-500" id="detail-comp-ticket"></p>
+        </div>
+        <button type="button" onclick="closeDetailComplaintModal()" class="p-1 text-slate-400 hover:text-slate-800 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="modal-body space-y-4 text-xs" id="detail-comp-content">
+        <!-- Hydrated dynamically -->
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" onclick="closeDetailComplaintModal()" class="btn-primary text-xs py-2 px-5">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL EVALUASI KEPATUHAN ================= -->
+  <div id="modal-evaluate-compliance" class="modal-backdrop">
+    <div class="modal-container" style="max-width: 650px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="font-bold text-slate-900 text-lg">Penilaian Kepatuhan Standar Layanan (UU 25/2009)</h3>
+          <p class="text-xs text-slate-500">Penetapan skor kepatuhan dan zona pengawasan sekolah vokasi</p>
+        </div>
+        <button type="button" onclick="closeComplianceModal()" class="p-1 text-slate-400 hover:text-slate-800 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="form-compliance-eval" onsubmit="handleSaveCompliance(event)">
+        <input type="hidden" id="comp-eval-id">
+        <div class="modal-body space-y-4">
+          <div class="form-group">
+            <label class="form-label font-bold">Pilih Sekolah yang Dievaluasi</label>
+            <select id="comp-eval-school" class="custom-select w-full" onchange="handleSchoolSelectForCompliance(this.value)">
+              <!-- Hydrated dynamically -->
+            </select>
+          </div>
+
+          <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-900 uppercase">Indikator Pemenuhan Standar Layanan (8 Kriteria):</span>
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-slate-500 font-semibold">Skor Terhitung:</span>
+                <span id="eval-calculated-score" class="text-sm font-black font-mono px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">100</span>
+                <span id="eval-calculated-zone" class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-600 text-white">HIJAU</span>
+              </div>
+            </div>
+
+            <div class="space-y-2 text-xs text-slate-700">
+              <label class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200 cursor-pointer">
+                <input type="checkbox" id="crit-maklumat" class="w-4 h-4 rounded text-emerald-600" checked onchange="recalculateComplianceScore()">
+                <span>1. Maklumat Pelayanan Terpampang Jelas di Area Publik Sekolah</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200 cursor-pointer">
+                <input type="checkbox" id="crit-bos" class="w-4 h-4 rounded text-emerald-600" checked onchange="recalculateComplianceScore()">
+                <span>2. Transparansi RKAS & Penggunaan Dana BOS/BPOPP Bebas Pungli</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200 cursor-pointer">
+                <input type="checkbox" id="crit-sp4n" class="w-4 h-4 rounded text-emerald-600" checked onchange="recalculateComplianceScore()">
+                <span>3. Sarana Kanal Pengaduan Mandiri & SP4N-Lapor Berfungsi</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200 cursor-pointer">
+                <input type="checkbox" id="crit-domain" class="w-4 h-4 rounded text-emerald-600" checked onchange="recalculateComplianceScore()">
+                <span>4. Website Mandiri Resmi Sekolah Aktif & Menyajikan Info Terbuka</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200 cursor-pointer">
+                <input type="checkbox" id="crit-disabilitas" class="w-4 h-4 rounded text-emerald-600" checked onchange="recalculateComplianceScore()">
+                <span>5. Fasilitas Ramah Disabilitas (Jalur Landai & Toilet Khusus)</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200 cursor-pointer">
+                <input type="checkbox" id="crit-ppdb" class="w-4 h-4 rounded text-emerald-600" checked onchange="recalculateComplianceScore()">
+                <span>6. Transparansi Kuota & Alur PPDB Bebas Titipan/Diskriminasi</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200 cursor-pointer">
+                <input type="checkbox" id="crit-kompensasi" class="w-4 h-4 rounded text-emerald-600" onchange="recalculateComplianceScore()">
+                <span>7. Jaminan Kompensasi atas Keterlambatan Layanan Administrasi</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200 cursor-pointer">
+                <input type="checkbox" id="crit-sop" class="w-4 h-4 rounded text-emerald-600" checked onchange="recalculateComplianceScore()">
+                <span>8. Ketersediaan SOP Alur Pelayanan Berstandar Nasional</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Catatan Hasil Observasi / Rekomendasi Perbaikan</label>
+            <textarea id="comp-eval-notes" class="form-control" rows="3" placeholder="Tuliskan temuan fisik lapangan dan arahan pemenuhan standar..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" onclick="closeComplianceModal()" class="btn-secondary text-xs py-2 px-4">Batal</button>
+          <button type="submit" class="btn-primary text-xs py-2 px-5 bg-emerald-600 hover:bg-emerald-700 text-white">
+            <i data-lucide="check" class="w-4 h-4"></i>
+            <span>Simpan Hasil Penilaian</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL TERBITKAN REKOMENDASI BARU ================= -->
+  <div id="modal-add-recommendation" class="modal-backdrop">
+    <div class="modal-container" style="max-width: 650px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="font-bold text-slate-900 text-lg">Terbitkan Rekomendasi Kebijakan Ombudsman</h3>
+          <p class="text-xs text-slate-500">Penerbitan surat rekomendasi resmi pengawasan pelayanan publik vokasi</p>
+        </div>
+        <button type="button" onclick="closeAddRecommendationModal()" class="p-1 text-slate-400 hover:text-slate-800 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="form-add-recommendation" onsubmit="handleSaveRecommendation(event)">
+        <input type="hidden" id="rec-id">
+        <div class="modal-body space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="form-group">
+              <label class="form-label">Nomor Surat Rekomendasi</label>
+              <input type="text" id="rec-ref-number" class="form-control font-mono" placeholder="REK-OMBUD/VOK/XI/2026/05" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Batas Waktu Tanggapan (Deadline)</label>
+              <input type="text" id="rec-deadline" class="form-control" placeholder="Contoh: 30 Hari Kerja (15 Des 2026)" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Instansi / Kementerian Tujuan</label>
+            <input type="text" id="rec-target" class="form-control" placeholder="Contoh: Kementerian Pendidikan Dasar & Menengah / Dinas Pendidikan" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Judul Rekomendasi Kebijakan</label>
+            <input type="text" id="rec-title" class="form-control" placeholder="Contoh: Penjaminan Akses Praktik Bebas Pungli di Wilayah 3T" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Dasar Hukum Pengawasan</label>
+            <input type="text" id="rec-legal" class="form-control" value="Pasal 8 UU No. 37 Tahun 2008 tentang Ombudsman RI & UU No. 25/2009" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Ringkasan Maladministrasi & Butir Rekomendasi Tindakan</label>
+            <textarea id="rec-summary" class="form-control" rows="4" placeholder="Uraikan temuan masalah sistemik dan langkah kewajiban yang harus dilaksanakan kementerian/pemda..." required></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" onclick="closeAddRecommendationModal()" class="btn-secondary text-xs py-2 px-4">Batal</button>
+          <button type="submit" class="btn-primary text-xs py-2 px-5 bg-indigo-600 hover:bg-indigo-700 text-white">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>Terbitkan Rekomendasi</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL TAMBAH PENGAWAS / VERIFIKATOR ================= -->
+  <div id="modal-add-verifier" class="modal-backdrop">
+    <div class="modal-container" style="max-width: 580px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="font-bold text-slate-900 text-lg">Registrasi Pengawas / Verifikator</h3>
+          <p class="text-xs text-slate-500">Penambahan personel otoritas kurasi dan pengawas pelayanan publik</p>
+        </div>
+        <button type="button" onclick="closeAddVerifierModal()" class="p-1 text-slate-400 hover:text-slate-800 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="form-add-verifier" onsubmit="handleSaveVerifier(event)">
+        <input type="hidden" id="ver-id">
+        <div class="modal-body space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="form-group">
+              <label class="form-label">Nama Lengkap & Gelar</label>
+              <input type="text" id="ver-name" class="form-control" placeholder="Contoh: Rian Hidayat, S.H., M.H." required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">NIP / ID Pengawas</label>
+              <input type="text" id="ver-nip" class="form-control font-mono" placeholder="Contoh: 198503122009011003" required>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="form-group">
+              <label class="form-label">Email Kedinasan</label>
+              <input type="email" id="ver-email" class="form-control" placeholder="pengawas@ombudsman.go.id" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Nomor Telepon / WhatsApp</label>
+              <input type="text" id="ver-phone" class="form-control" placeholder="0812-xxxx-xxxx" required>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="form-group">
+              <label class="form-label">Kantor Perwakilan</label>
+              <select id="ver-office" class="custom-select w-full">
+                <option value="Ombudsman RI Pusat">Ombudsman RI Pusat</option>
+                <option value="Ombudsman RI Perwakilan Jawa Tengah">Ombudsman RI Perwakilan Jawa Tengah</option>
+                <option value="Ombudsman RI Perwakilan Jawa Barat">Ombudsman RI Perwakilan Jawa Barat</option>
+                <option value="Ombudsman RI Perwakilan Jawa Timur">Ombudsman RI Perwakilan Jawa Timur</option>
+                <option value="Ombudsman RI Perwakilan Sumatera Utara">Ombudsman RI Perwakilan Sumatera Utara</option>
+                <option value="Ombudsman RI Perwakilan Sulawesi Selatan">Ombudsman RI Perwakilan Sulawesi Selatan</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Peran & Otoritas</label>
+              <select id="ver-role" class="custom-select w-full">
+                <option value="Verifikator Kepatuhan & Aduan">Verifikator Kepatuhan & Aduan</option>
+                <option value="Kurator Inovasi & Rekayasa Teknik">Kurator Inovasi & Rekayasa Teknik</option>
+                <option value="Asisten Madya Pengawasan Pendidikan">Asisten Madya Pengawasan Pendidikan</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" onclick="closeAddVerifierModal()" class="btn-secondary text-xs py-2 px-4">Batal</button>
+          <button type="submit" class="btn-primary text-xs py-2 px-5 bg-violet-600 hover:bg-violet-700 text-white">
+            <i data-lucide="check" class="w-4 h-4"></i>
+            <span>Simpan Data Pengawas</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL PRATINJAU EKSPOR DOKUMEN RESMI ================= -->
+  <div id="modal-export-doc" class="modal-backdrop">
+    <div class="modal-container" style="max-width: 720px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="font-bold text-slate-900 text-lg">Pratinjau Dokumen Pengawasan Resmi</h3>
+          <p class="text-xs text-slate-500">Format Rekapitulasi Pelayanan Publik Ombudsman Republik Indonesia</p>
+        </div>
+        <button type="button" onclick="closeExportModal()" class="p-1 text-slate-400 hover:text-slate-800 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="modal-body p-6 space-y-4 bg-slate-50 text-slate-800" id="export-doc-preview-content">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" onclick="closeExportModal()" class="btn-secondary text-xs py-2 px-4">Tutup</button>
+        <button type="button" onclick="window.print()" class="btn-primary text-xs py-2 px-5">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          <span>Cetak / Simpan PDF</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL TAMBAH / EDIT LOWONGAN MITRA (ADMIN) ================= -->
+  <div id="modal-admin-job" class="modal-backdrop">
+    <div class="modal-container" style="max-width: 640px;">
+      <div class="modal-header">
+        <div>
+          <h3 id="admin-job-modal-title" class="font-bold text-slate-900 text-lg">Tambah Lowongan Kerja Perusahaan Mitra</h3>
+          <p class="text-xs text-slate-500">Lowongan ini disediakan khusus untuk siswa & alumni SMK yang bekerjasama</p>
+        </div>
+        <button type="button" onclick="closeAdminJobModal()" class="p-1 text-slate-400 hover:text-slate-800 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="form-admin-job" onsubmit="handleSaveAdminJob(event)">
+        <input type="hidden" id="admin-job-id">
+        <div class="modal-body space-y-4 max-h-[75vh] overflow-y-auto">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="form-group">
+              <label class="form-label font-bold">Judul Posisi Pekerjaan</label>
+              <input type="text" id="admin-job-title" class="form-control" placeholder="Contoh: Junior Mechanical Engineer" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label font-bold">Perusahaan Mitra (DUDI)</label>
+              <input type="text" id="admin-job-company" class="form-control" placeholder="Contoh: PT Astra Komponen" required>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="form-group">
+              <label class="form-label font-bold">Sektor Industri</label>
+              <input type="text" id="admin-job-sector" class="form-control" placeholder="Contoh: Otomotif & Manufaktur" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label font-bold">Tipe Kontrak Kerja</label>
+              <select id="admin-job-type" class="custom-select w-full">
+                <option value="Full-Time (Karyawan Tetap/PKWT)">Full-Time (Karyawan Tetap/PKWT)</option>
+                <option value="Full-Time (Ikatan Kerja SMK)">Full-Time (Ikatan Kerja SMK)</option>
+                <option value="Management Trainee / OJT Bersertifikat">Management Trainee / OJT Bersertifikat</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="form-group">
+              <label class="form-label font-bold">Kota / Kawasan Industri</label>
+              <input type="text" id="admin-job-location" class="form-control" placeholder="Contoh: Karawang / Semarang" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label font-bold">Provinsi</label>
+              <select id="admin-job-province" class="custom-select w-full">
+                <option value="Jawa Barat">Jawa Barat</option>
+                <option value="Jawa Tengah">Jawa Tengah</option>
+                <option value="Jawa Timur">Jawa Timur</option>
+                <option value="DKI Jakarta">DKI Jakarta</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="form-group">
+              <label class="form-label font-bold">Estimasi Gaji</label>
+              <input type="text" id="admin-job-salary" class="form-control" placeholder="Rp 4.800.000 - Rp 6.200.000" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label font-bold">Kuota (Orang)</label>
+              <input type="number" id="admin-job-quota" class="form-control" min="1" value="25" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label font-bold">Batas Pendaftaran</label>
+              <input type="text" id="admin-job-deadline" class="form-control" placeholder="30 Jan 2027" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label font-bold">Jurusan SMK Sasaran (Pisahkan koma)</label>
+            <input type="text" id="admin-job-majors" class="form-control" placeholder="Teknik Pemesinan, Teknik Mekatronika, RPL" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label font-bold">Deskripsi Pekerjaan</label>
+            <textarea id="admin-job-desc" class="form-control" rows="3" placeholder="Uraikan tanggung jawab pekerjaan dan keunggulan untuk alumni SMK mitra..." required></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" onclick="closeAdminJobModal()" class="btn-secondary text-xs py-2 px-4">Batal</button>
+          <button type="submit" class="btn-primary text-xs py-2 px-5 bg-blue-600 hover:bg-blue-700 text-white">
+            <i data-lucide="check" class="w-4 h-4"></i>
+            <span>Simpan Lowongan Mitra</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../js/storage.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/admin-dashboard.js"></script>
+</body>
+</html>
